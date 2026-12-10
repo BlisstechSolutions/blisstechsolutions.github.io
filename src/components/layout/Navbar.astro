@@ -1,0 +1,178 @@
+---
+import { Image } from 'astro:assets';
+import logoImg from '../../assets/images/logo.png';
+import { NAV_LINKS, SITE } from '../../data/site';
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
+---
+
+<header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+  <nav
+    class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8"
+    aria-label="Primary Navigation"
+  >
+    <a
+      href="/"
+      class="flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+    >
+      <Image
+        src={logoImg}
+        alt="Blisstech Solutions Logo"
+        width={48}
+        height={48}
+        class="h-10 w-10 rounded-lg object-contain sm:h-11 sm:w-11"
+        loading="eager"
+      />
+      <div class="leading-tight">
+        <span class="block font-heading text-base font-bold tracking-tight text-ink-heading sm:text-lg">
+          {SITE.name}
+        </span>
+        <span class="hidden text-[11px] font-medium text-ink-body sm:block">
+          Pvt. Ltd.
+        </span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <ul class="hidden items-center gap-1 lg:flex">
+      {
+        NAV_LINKS.map((link) => {
+          const active = isActive(link.href);
+          return (
+            <li>
+              <a
+                href={link.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange',
+                  active
+                    ? 'bg-orange-50 text-brand-orange font-semibold'
+                    : 'text-ink-body hover:bg-slate-100 hover:text-ink-heading',
+                ]}
+              >
+                {link.label}
+              </a>
+            </li>
+          );
+        })
+      }
+      <li class="ml-3">
+        <a
+          href="/contact"
+          aria-current={isActive('/contact') ? 'page' : undefined}
+          class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+        >
+          Contact Us
+        </a>
+      </li>
+    </ul>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-ink-heading transition hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange lg:hidden"
+      aria-controls="mobile-nav"
+      aria-expanded="false"
+      aria-label="Open navigation menu"
+    >
+      <svg
+        id="menu-icon-open"
+        class="h-6 w-6"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg
+        id="menu-icon-close"
+        class="hidden h-6 w-6"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav"
+    class="hidden border-t border-slate-200 bg-white px-4 pb-5 pt-3 shadow-lg lg:hidden"
+  >
+    <ul class="flex flex-col gap-1">
+      {
+        NAV_LINKS.map((link) => {
+          const active = isActive(link.href);
+          return (
+            <li>
+              <a
+                href={link.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'block rounded-lg px-3.5 py-2.5 text-base font-medium transition-colors',
+                  active
+                    ? 'bg-orange-50 text-brand-orange font-semibold'
+                    : 'text-ink-body hover:bg-slate-100 hover:text-ink-heading',
+                ]}
+              >
+                {link.label}
+              </a>
+            </li>
+          );
+        })
+      }
+      <li class="mt-2 pt-2 border-t border-slate-100">
+        <a
+          href="/contact"
+          class="block w-full rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-5 py-3 text-center text-sm font-semibold text-white shadow-sm"
+        >
+          Contact Us
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  const openIcon = document.getElementById('menu-icon-open');
+  const closeIcon = document.getElementById('menu-icon-close');
+
+  function setMenuState(open: boolean) {
+    if (!toggleBtn || !mobileNav || !openIcon || !closeIcon) return;
+    mobileNav.classList.toggle('hidden', !open);
+    openIcon.classList.toggle('hidden', open);
+    closeIcon.classList.toggle('hidden', !open);
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuState(!isExpanded);
+  });
+
+  mobileNav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuState(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggleBtn?.getAttribute('aria-expanded') === 'true') {
+      setMenuState(false);
+      toggleBtn.focus();
+    }
+  });
+</script>

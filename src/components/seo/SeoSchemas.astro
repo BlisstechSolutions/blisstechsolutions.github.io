@@ -1,0 +1,111 @@
+---
+import { NAV_LINKS, SITE } from '../../data/site';
+
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const { title, description, canonicalUrl, breadcrumbs = [] } = Astro.props;
+
+const orgId = `${SITE.url}/#organization`;
+const websiteId = `${SITE.url}/#website`;
+
+const breadcrumbItems: BreadcrumbItem[] = [
+  { name: 'Home', path: '/' },
+  ...breadcrumbs.filter((item) => item.path !== '/'),
+];
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': orgId,
+    name: SITE.legalName,
+    alternateName: ['Blisstech Solutions', 'Blisstech', 'Bliss Tech', 'Bliss'],
+    url: SITE.url,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE.url}/favicon.png`,
+    },
+    email: SITE.email,
+    telephone: SITE.phone,
+    identifier: {
+      '@type': 'PropertyValue',
+      name: 'CIN',
+      value: SITE.cin,
+    },
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '55, 3rd Floor, Lane-2, Westend Marg, Saidulajab, Gadaipur',
+      addressLocality: 'New Delhi',
+      addressRegion: 'Delhi',
+      postalCode: '110030',
+      addressCountry: 'IN',
+    },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: SITE.email,
+        telephone: SITE.phone,
+        availableLanguage: ['English', 'Hindi'],
+      },
+      {
+        '@type': 'ContactPoint',
+        contactType: 'investor relations',
+        email: SITE.investorEmail,
+      },
+    ],
+    sameAs: [
+      ...SITE.socials.map((s) => s.href),
+      'https://servoji.com/',
+      'https://blissmeeting.com/',
+    ],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    name: SITE.name,
+    alternateName: ['Blisstech', 'Blisstech Solutions Pvt. Ltd.'],
+    url: SITE.url,
+    publisher: { '@id': orgId },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    isPartOf: { '@id': websiteId },
+    about: { '@id': orgId },
+  },
+  {
+    '@type': 'SiteNavigationElement',
+    name: [...NAV_LINKS.map((l) => l.label), 'Contact Us'],
+    url: [...NAV_LINKS.map((l) => `${SITE.url}${l.href}`), `${SITE.url}/contact`],
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbItems.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: new URL(item.path, SITE.url).toString(),
+    })),
+  },
+];
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': graph,
+});
+---
+
+<script type="application/ld+json" set:html={jsonLd} />
