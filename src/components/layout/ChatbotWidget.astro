@@ -1,0 +1,604 @@
+---
+import { COUNTRIES, COUNTRY_CODES } from '../../data/countries';
+
+const DIAL_CODES = Array.from(new Set(Object.values(COUNTRY_CODES)));
+---
+
+<div id="qa-side-panel" class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+  <!-- Chat Panel -->
+  <section
+    id="qa-dialog"
+    role="dialog"
+    aria-label="Blisstech Assistant"
+    aria-hidden="true"
+    class="hidden w-[calc(100vw-2.5rem)] max-w-sm overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl"
+  >
+    <!-- Header -->
+    <header class="flex items-center justify-between bg-gradient-to-r from-surface-dark via-slate-900 to-slate-800 px-5 py-4 text-white">
+      <div class="flex items-center gap-3">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-orange to-brand-red text-sm font-bold text-white shadow-xs">
+          B
+        </span>
+        <div>
+          <h2 class="font-heading text-sm font-bold text-white">Blisstech Assistant</h2>
+          <p class="flex items-center gap-1.5 text-[11px] text-slate-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-brand-teal" aria-hidden="true"></span>
+            Quick inquiry guide
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1">
+        <button
+          id="qa-reset-btn"
+          type="button"
+          title="Restart chat"
+          class="rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white"
+        >
+          Reset
+        </button>
+        <button
+          id="qa-close-btn"
+          type="button"
+          aria-label="Close assistant"
+          class="rounded-lg p-1.5 text-slate-300 transition hover:bg-white/10 hover:text-white"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Message History -->
+    <div
+      id="qa-message-history"
+      aria-live="polite"
+      class="flex h-72 flex-col gap-3 overflow-y-auto bg-surface-slate p-4 text-sm"
+    ></div>
+
+    <!-- Interactive Question Controls -->
+    <div id="qa-question-area" class="border-t border-slate-200 bg-white p-4"></div>
+  </section>
+
+  <!-- Floating Toggle Button -->
+  <button
+    id="qa-toggle-btn"
+    type="button"
+    aria-expanded="false"
+    aria-controls="qa-dialog"
+    aria-label="Open Blisstech Assistant"
+    class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-brand-orange to-brand-red text-white shadow-lg transition hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+  >
+    <svg
+      id="qa-icon-chat"
+      class="h-6 w-6"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+      />
+    </svg>
+    <svg
+      id="qa-icon-close"
+      class="hidden h-6 w-6"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+    </svg>
+  </button>
+</div>
+
+<script define:vars={{ countries: COUNTRIES, dialCodes: DIAL_CODES, countryCodesMap: COUNTRY_CODES }}>
+  const CHATBOT_ENDPOINT =
+    'https://script.google.com/macros/s/AKfycbzAHC6sSzWdJNsGslA66n4KfGqvjLNDgYWc9bT9iqbxiNQlvlNpysAmsmwDbY_jy0xK/exec';
+
+  const dialog = document.getElementById('qa-dialog');
+  const toggleBtn = document.getElementById('qa-toggle-btn');
+  const closeBtn = document.getElementById('qa-close-btn');
+  const resetBtn = document.getElementById('qa-reset-btn');
+  const chatIcon = document.getElementById('qa-icon-chat');
+  const closeIcon = document.getElementById('qa-icon-close');
+  const historyEl = document.getElementById('qa-message-history');
+  const questionArea = document.getElementById('qa-question-area');
+
+  const STORAGE_INDEX_KEY = 'qaCurrentIndex';
+  const STORAGE_DATA_KEY = 'qaData';
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+  const QUESTIONS = [
+    {
+      id: 'initialGreeting',
+      text: 'May I help you get started with a quick inquiry?',
+      type: 'yes_no',
+    },
+    {
+      id: 'userName',
+      text: 'Great! Could you please tell me your name?',
+      type: 'text',
+      placeholder: 'e.g., Aarav Sharma',
+    },
+    {
+      id: 'contactPreference',
+      text: 'Thanks, [userName]! How can we reach you? Share a phone number, email, or skip for now.',
+      type: 'contact',
+    },
+    {
+      id: 'serviceType',
+      text: 'What type of service are you interested in today?',
+      type: 'buttons',
+      options: [
+        { display: 'Platform & Hosting', value: 'Hosting' },
+        { display: 'UI/UX & Design', value: 'UI/UX' },
+        { display: 'Ecommerce & Web Help', value: 'Ecommerce' },
+        { display: 'Deployment & Troubleshooting', value: 'Deployment' },
+        { display: 'Other', value: 'Other' },
+      ],
+    },
+    {
+      id: 'projectNeeds',
+      text: 'Could you briefly describe your project needs related to [Previous Answer]?',
+      type: 'text',
+      placeholder: 'e.g., Need a web app and managed hosting...',
+    },
+    {
+      id: 'finalContactConfirm',
+      text: 'Thank you for sharing those details! Ready to submit your inquiry?',
+      type: 'buttons',
+      options: [
+        { display: 'Submit Inquiry', value: 'submit' },
+        { display: 'Cancel Chat', value: 'cancel' },
+      ],
+    },
+  ];
+
+  let currentIndex = Number.parseInt(localStorage.getItem(STORAGE_INDEX_KEY) || '0', 10);
+  if (Number.isNaN(currentIndex) || currentIndex < 0 || currentIndex >= QUESTIONS.length) {
+    currentIndex = 0;
+  }
+
+  let answers = {};
+  try {
+    answers = JSON.parse(localStorage.getItem(STORAGE_DATA_KEY) || '{}') || {};
+  } catch {
+    answers = {};
+  }
+
+  let isOpen = false;
+  let isSubmitting = false;
+
+  function saveState() {
+    localStorage.setItem(STORAGE_INDEX_KEY, String(currentIndex));
+    localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(answers));
+  }
+
+  function clearState() {
+    localStorage.removeItem(STORAGE_INDEX_KEY);
+    localStorage.removeItem(STORAGE_DATA_KEY);
+    currentIndex = 0;
+    answers = {};
+  }
+
+  function appendMessage(text, sender = 'bot') {
+    if (!historyEl) return;
+    const row = document.createElement('div');
+    row.className = sender === 'user' ? 'flex justify-end' : 'flex justify-start';
+
+    const bubble = document.createElement('span');
+    bubble.textContent = text;
+    bubble.className =
+      sender === 'user'
+        ? 'max-w-[85%] rounded-2xl rounded-br-sm bg-gradient-to-r from-brand-orange to-brand-red px-3.5 py-2 text-white shadow-xs'
+        : 'max-w-[85%] rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-3.5 py-2 text-ink-heading shadow-xs';
+
+    row.appendChild(bubble);
+    historyEl.appendChild(row);
+    historyEl.scrollTop = historyEl.scrollHeight;
+  }
+
+  function lastBotMessageText() {
+    if (!historyEl) return '';
+    const children = Array.from(historyEl.children);
+    for (let i = children.length - 1; i >= 0; i--) {
+      if (children[i].classList.contains('justify-start')) {
+        return children[i].textContent?.trim() ?? '';
+      }
+    }
+    return '';
+  }
+
+  function initConversation() {
+    if (!historyEl) return;
+    historyEl.innerHTML = '';
+    appendMessage("Hello! I'm your Blisstech Assistant. How can I help you today?", 'bot');
+    renderCurrentQuestion();
+  }
+
+  function setOpenState(open) {
+    isOpen = open;
+    if (!dialog || !toggleBtn || !chatIcon || !closeIcon) return;
+
+    dialog.classList.toggle('hidden', !open);
+    dialog.setAttribute('aria-hidden', String(!open));
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.setAttribute('aria-label', open ? 'Close Blisstech Assistant' : 'Open Blisstech Assistant');
+    chatIcon.classList.toggle('hidden', open);
+    closeIcon.classList.toggle('hidden', !open);
+
+    if (open && historyEl && historyEl.children.length === 0) {
+      initConversation();
+    }
+  }
+
+  function renderCurrentQuestion() {
+    if (!questionArea || isSubmitting) return;
+    questionArea.innerHTML = '';
+
+    if (currentIndex >= QUESTIONS.length) {
+      submitInquiry();
+      return;
+    }
+
+    const q = QUESTIONS[currentIndex];
+    let promptText = q.text;
+    if (q.id === 'contactPreference' && answers.userName) {
+      promptText = promptText.replace('[userName]', answers.userName);
+    } else if (q.id === 'projectNeeds' && answers.serviceType) {
+      promptText = promptText.replace('[Previous Answer]', answers.serviceType);
+    }
+
+    if (lastBotMessageText() !== promptText.trim()) {
+      appendMessage(promptText, 'bot');
+    }
+
+    if (q.type === 'yes_no') {
+      const container = document.createElement('div');
+      container.className = 'space-y-2.5';
+
+      const btnRow = document.createElement('div');
+      btnRow.className = 'grid grid-cols-2 gap-2';
+
+      const yesBtn = document.createElement('button');
+      yesBtn.type = 'button';
+      yesBtn.textContent = 'Yes, help me';
+      yesBtn.className =
+        'rounded-xl bg-gradient-to-r from-brand-orange to-brand-red px-3 py-2 text-xs font-semibold text-white transition hover:opacity-95';
+      yesBtn.onclick = () => handleAnswer(q.id, 'yes', 'Yes');
+
+      const noBtn = document.createElement('button');
+      noBtn.type = 'button';
+      noBtn.textContent = 'No thanks';
+      noBtn.className =
+        'rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-ink-heading transition hover:bg-slate-50';
+      noBtn.onclick = () => handleAnswer(q.id, 'no', 'No');
+
+      btnRow.appendChild(yesBtn);
+      btnRow.appendChild(noBtn);
+      container.appendChild(btnRow);
+      questionArea.appendChild(container);
+      return;
+    }
+
+    if (q.type === 'buttons') {
+      const btnGrid = document.createElement('div');
+      btnGrid.className = 'flex flex-col gap-2';
+
+      q.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = opt.display;
+        btn.className =
+          opt.value === 'submit'
+            ? 'w-full rounded-xl bg-gradient-to-r from-brand-orange to-brand-red px-4 py-2.5 text-xs font-semibold text-white transition hover:opacity-95'
+            : 'w-full rounded-xl border border-slate-200 bg-surface-slate px-4 py-2 text-left text-xs font-semibold text-ink-heading transition hover:border-brand-orange hover:bg-orange-50/50';
+        btn.onclick = () => handleAnswer(q.id, opt.value, opt.display);
+        btnGrid.appendChild(btn);
+      });
+
+      questionArea.appendChild(btnGrid);
+      return;
+    }
+
+    if (q.type === 'text') {
+      const form = document.createElement('form');
+      form.className = 'space-y-2';
+
+      const errorEl = document.createElement('p');
+      errorEl.className = 'hidden text-xs font-medium text-red-600';
+
+      const row = document.createElement('div');
+      row.className = 'flex gap-2';
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.id = `qa-input-${q.id}`;
+      input.placeholder = q.placeholder || '';
+      input.className =
+        'min-w-0 flex-1 rounded-xl border border-slate-300 bg-surface-slate px-3.5 py-2 text-xs text-ink-heading placeholder:text-slate-400 focus:border-brand-orange focus:bg-white focus:outline-none';
+
+      const sendBtn = document.createElement('button');
+      sendBtn.type = 'submit';
+      sendBtn.textContent = 'Send';
+      sendBtn.className =
+        'shrink-0 rounded-xl bg-gradient-to-r from-brand-orange to-brand-red px-4 py-2 text-xs font-semibold text-white transition hover:opacity-95';
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = input.value.trim();
+        if (!val) {
+          errorEl.textContent = 'Please enter a response before sending.';
+          errorEl.classList.remove('hidden');
+          input.focus();
+          return;
+        }
+        handleAnswer(q.id, val, val);
+      });
+
+      row.appendChild(input);
+      row.appendChild(sendBtn);
+      form.appendChild(row);
+      form.appendChild(errorEl);
+      questionArea.appendChild(form);
+      window.setTimeout(() => input.focus(), 50);
+      return;
+    }
+
+    if (q.type === 'contact') {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'space-y-2.5';
+
+      const phoneRow = document.createElement('div');
+      phoneRow.className = 'flex gap-2';
+
+      const codeSelect = document.createElement('select');
+      codeSelect.id = 'qa-phone-code';
+      codeSelect.setAttribute('aria-label', 'Dial code');
+      codeSelect.className =
+        'w-20 shrink-0 rounded-xl border border-slate-300 bg-surface-slate px-2 py-2 text-xs font-semibold text-ink-heading focus:border-brand-orange focus:outline-none';
+
+      dialCodes.forEach((code) => {
+        const opt = document.createElement('option');
+        opt.value = code;
+        opt.textContent = code;
+        if (code === '+91') opt.selected = true;
+        codeSelect.appendChild(opt);
+      });
+
+      const phoneInput = document.createElement('input');
+      phoneInput.id = 'qa-input-phone';
+      phoneInput.type = 'tel';
+      phoneInput.placeholder = 'Phone number (optional)';
+      phoneInput.className =
+        'min-w-0 flex-1 rounded-xl border border-slate-300 bg-surface-slate px-3 py-2 text-xs text-ink-heading placeholder:text-slate-400 focus:border-brand-orange focus:bg-white focus:outline-none';
+
+      phoneRow.appendChild(codeSelect);
+      phoneRow.appendChild(phoneInput);
+
+      const emailInput = document.createElement('input');
+      emailInput.id = 'qa-input-email';
+      emailInput.type = 'email';
+      emailInput.placeholder = 'Email address (optional)';
+      emailInput.className =
+        'w-full rounded-xl border border-slate-300 bg-surface-slate px-3 py-2 text-xs text-ink-heading placeholder:text-slate-400 focus:border-brand-orange focus:bg-white focus:outline-none';
+
+      const countrySelect = document.createElement('select');
+      countrySelect.id = 'qa-country-select';
+      countrySelect.setAttribute('aria-label', 'Country');
+      countrySelect.className =
+        'w-full rounded-xl border border-slate-300 bg-surface-slate px-3 py-2 text-xs text-ink-heading focus:border-brand-orange focus:outline-none';
+
+      countries.forEach((country) => {
+        const opt = document.createElement('option');
+        opt.value = country;
+        opt.textContent = country;
+        if (country === 'India') opt.selected = true;
+        countrySelect.appendChild(opt);
+      });
+
+      countrySelect.addEventListener('change', () => {
+        const mapped = countryCodesMap[countrySelect.value];
+        if (mapped) codeSelect.value = mapped;
+      });
+
+      const errorEl = document.createElement('p');
+      errorEl.className = 'hidden text-xs font-medium text-red-600';
+
+      const btnRow = document.createElement('div');
+      btnRow.className = 'grid grid-cols-2 gap-2 pt-1';
+
+      const continueBtn = document.createElement('button');
+      continueBtn.type = 'button';
+      continueBtn.textContent = 'Continue';
+      continueBtn.className =
+        'rounded-xl bg-gradient-to-r from-brand-orange to-brand-red px-3 py-2 text-xs font-semibold text-white transition hover:opacity-95';
+
+      continueBtn.onclick = () => {
+        const rawPhone = phoneInput.value.trim();
+        const cleanedPhone = rawPhone.replace(/[\s()-]/g, '');
+        const emailVal = emailInput.value.trim();
+        const countryVal = countrySelect.value || 'India';
+
+        if (!cleanedPhone && !emailVal) {
+          errorEl.textContent = 'Please provide a phone number or email, or click Skip.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+        if (cleanedPhone && !/^[0-9]{6,15}$/.test(cleanedPhone)) {
+          errorEl.textContent = 'Please enter a valid 6–15 digit phone number.';
+          errorEl.classList.remove('hidden');
+          phoneInput.focus();
+          return;
+        }
+        if (emailVal && !emailRegex.test(emailVal)) {
+          errorEl.textContent = 'Please enter a valid email address.';
+          errorEl.classList.remove('hidden');
+          emailInput.focus();
+          return;
+        }
+
+        const formattedPhone = cleanedPhone ? `${codeSelect.value} ${cleanedPhone}` : 'Not provided';
+        handleContactStep(formattedPhone, emailVal || 'Not provided', false, countryVal);
+      };
+
+      const skipBtn = document.createElement('button');
+      skipBtn.type = 'button';
+      skipBtn.textContent = 'Skip for now';
+      skipBtn.className =
+        'rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-ink-heading transition hover:bg-slate-50';
+      skipBtn.onclick = () => handleContactStep('Not provided', 'Not provided', true, 'Not provided');
+
+      btnRow.appendChild(continueBtn);
+      btnRow.appendChild(skipBtn);
+
+      wrapper.appendChild(phoneRow);
+      wrapper.appendChild(emailInput);
+      wrapper.appendChild(countrySelect);
+      wrapper.appendChild(errorEl);
+      wrapper.appendChild(btnRow);
+      questionArea.appendChild(wrapper);
+    }
+  }
+
+  function handleAnswer(questionId, value, displayText) {
+    if (displayText) appendMessage(displayText, 'user');
+
+    if (questionId === 'initialGreeting') {
+      const normalized = value.toLowerCase().trim();
+      if (normalized === 'yes' || normalized === 'y') {
+        currentIndex++;
+        saveState();
+        window.setTimeout(renderCurrentQuestion, 250);
+      } else {
+        appendMessage('No problem! Feel free to reach out whenever you need help.', 'bot');
+        window.setTimeout(() => {
+          setOpenState(false);
+          clearState();
+          if (historyEl) historyEl.innerHTML = '';
+        }, 1100);
+      }
+      return;
+    }
+
+    if (questionId === 'finalContactConfirm') {
+      if (value === 'submit') {
+        submitInquiry();
+      } else {
+        appendMessage('Chat cancelled. You can restart anytime.', 'bot');
+        window.setTimeout(() => {
+          setOpenState(false);
+          clearState();
+          if (historyEl) historyEl.innerHTML = '';
+        }, 1100);
+      }
+      return;
+    }
+
+    answers[questionId] = value;
+    currentIndex++;
+    saveState();
+    window.setTimeout(renderCurrentQuestion, 250);
+  }
+
+  function handleContactStep(phone, email, skipped, country) {
+    answers.contactPhone = phone;
+    answers.contactEmail = email;
+    answers.country = country;
+
+    appendMessage(
+      skipped
+        ? 'Skipped contact details.'
+        : `Phone: ${phone}, Email: ${email}, Country: ${country}`,
+      'user',
+    );
+
+    currentIndex++;
+    saveState();
+    window.setTimeout(renderCurrentQuestion, 250);
+  }
+
+  async function submitInquiry() {
+    if (isSubmitting) return;
+    isSubmitting = true;
+    if (questionArea) {
+      questionArea.innerHTML =
+        '<p class="py-2 text-center text-xs font-medium text-ink-body">Submitting your inquiry...</p>';
+    }
+
+    const userName = answers.userName || 'Chatbot User';
+    const serviceType = answers.serviceType || 'Not specified';
+    const projectNeeds = answers.projectNeeds || 'Not specified';
+    const contactPhone = answers.contactPhone || 'Not provided';
+    const contactEmail = answers.contactEmail || 'Not provided';
+    const country = answers.country || 'Not provided';
+
+    const messageString = [
+      'Inquiry from Chatbot:',
+      `Name: ${userName}`,
+      `Service Type: ${serviceType}`,
+      `Project Needs: ${projectNeeds}`,
+      `Phone: ${contactPhone}`,
+      `Email: ${contactEmail}`,
+    ].join('\n');
+
+    const payload = new URLSearchParams({
+      name: userName,
+      serviceType,
+      projectNeeds,
+      phone: contactPhone,
+      email:
+        contactEmail !== 'Not provided' ? contactEmail : 'chatbot_inquiry@blisstechsolutions.in',
+      country,
+      message: messageString,
+      terms: 'Yes (via Chatbot)',
+    });
+
+    try {
+      const response = await fetch(CHATBOT_ENDPOINT, {
+        method: 'POST',
+        body: payload,
+      });
+
+      if (response.ok || response.type === 'opaque') {
+        appendMessage('Inquiry submitted successfully! Our team will be in touch soon.', 'bot');
+      } else {
+        appendMessage('Error submitting inquiry. Please try again or use our Contact page.', 'bot');
+      }
+    } catch {
+      appendMessage('Network error while submitting. Please try again later.', 'bot');
+    } finally {
+      window.setTimeout(() => {
+        setOpenState(false);
+        window.setTimeout(() => {
+          clearState();
+          if (historyEl) historyEl.innerHTML = '';
+          isSubmitting = false;
+        }, 300);
+      }, 1800);
+    }
+  }
+
+  toggleBtn?.addEventListener('click', () => setOpenState(!isOpen));
+  closeBtn?.addEventListener('click', () => setOpenState(false));
+  resetBtn?.addEventListener('click', () => {
+    if (isSubmitting) return;
+    clearState();
+    initConversation();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen) {
+      setOpenState(false);
+      toggleBtn?.focus();
+    }
+  });
+</script>

@@ -158,14 +158,12 @@ const rightValues = CORE_VALUES.slice(3, 6);
                   ]}
                 >
                   {product.images.map((img) => (
-                    <div class="flex items-center justify-center overflow-hidden rounded-xl bg-slate-50 p-3">
+                    <div class="flex h-56 items-center justify-center overflow-hidden rounded-xl bg-slate-50 p-3 sm:h-64">
                       <Image
                         src={img.src}
                         alt={img.alt}
-                        width={280}
-                        height={500}
                         loading="lazy"
-                        class="h-52 w-auto object-contain sm:h-64"
+                        class="h-full w-full object-contain"
                       />
                     </div>
                   ))}
@@ -276,8 +274,8 @@ const rightValues = CORE_VALUES.slice(3, 6);
                 <Image
                   src={startupIndiaImg}
                   alt="Startup India"
-                  width={150}
-                  height={44}
+                  width={332}
+                  height={103}
                   loading="lazy"
                   class="h-9 w-auto object-contain"
                 />
@@ -287,15 +285,15 @@ const rightValues = CORE_VALUES.slice(3, 6);
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="MSME India"
-                class="rounded-xl border border-slate-200 bg-white px-5 py-3 shadow-xs transition hover:border-brand-teal/40"
+                class="rounded-xl border border-slate-200 bg-white px-5 py-2.5 shadow-xs transition hover:border-brand-teal/40"
               >
                 <Image
                   src={msmeDarkImg}
                   alt="MSME India"
-                  width={100}
-                  height={44}
+                  width={220}
+                  height={174}
                   loading="lazy"
-                  class="h-9 w-auto object-contain"
+                  class="h-11 w-auto object-contain"
                 />
               </a>
             </div>
