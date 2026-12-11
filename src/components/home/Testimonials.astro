@@ -1,0 +1,272 @@
+---
+import { Image } from 'astro:assets';
+import { TESTIMONIALS } from '../../data/core';
+import visionariesImg from '../../assets/images/visionaries-illustration.webp';
+---
+
+<section id="testimonial" aria-labelledby="testimonials-heading" class="bg-white py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
+      <div class="max-w-xl">
+        <span class="inline-flex items-center rounded-full bg-teal-50 px-3.5 py-1 text-xs font-semibold tracking-wide text-brand-teal ring-1 ring-teal-200">
+          Client Voices
+        </span>
+        <h2
+          id="testimonials-heading"
+          class="mt-4 font-heading text-3xl font-bold tracking-tight text-ink-heading sm:text-4xl"
+        >
+          Trusted by Visionaries
+        </h2>
+        <p class="mt-3 text-base text-ink-body sm:text-lg">
+          Hear from founders, creative leaders, and engineers who modernized their products with
+          Blisstech Solutions.
+        </p>
+      </div>
+
+      <div class="shrink-0">
+        <Image
+          src={visionariesImg}
+          alt="Clients and product teams collaborating"
+          width={240}
+          height={200}
+          loading="lazy"
+          class="h-32 w-auto object-contain sm:h-40"
+        />
+      </div>
+    </div>
+
+    <!-- Slider Region -->
+    <div
+      class="relative mt-10"
+      data-testimonial-slider
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Client testimonials"
+    >
+      <div class="flex items-center gap-3 sm:gap-4">
+        <button
+          type="button"
+          data-slider-prev
+          aria-label="Previous testimonial"
+          class="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-ink-heading shadow-xs transition hover:border-brand-orange hover:text-brand-orange focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange sm:inline-flex"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <div
+          data-slider-track
+          tabindex="0"
+          class="flex w-full snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:rounded-2xl"
+        >
+          {
+            TESTIMONIALS.map((item, idx) => (
+              <article
+                data-slider-card
+                data-index={idx}
+                class:list={[
+                  'flex w-[86%] shrink-0 snap-center flex-col justify-between rounded-2xl border bg-surface-slate p-6 transition duration-300 sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.833rem)]',
+                  idx === 0
+                    ? 'border-brand-orange bg-white shadow-md'
+                    : 'border-slate-200/80 shadow-xs',
+                ]}
+              >
+                <div>
+                  <div class="flex items-start justify-between gap-3 border-b border-slate-200/80 pb-4">
+                    <div>
+                      <h3 class="font-heading text-lg font-bold text-ink-heading">{item.name}</h3>
+                      <p class="mt-0.5 text-sm text-ink-body">{item.role}</p>
+                    </div>
+                    <div
+                      class="shrink-0 rounded-full border border-orange-200 bg-orange-50 px-2.5 py-0.5 text-xs font-semibold text-brand-orange"
+                      aria-label={`${item.rating} out of 5 stars`}
+                    >
+                      {'★'.repeat(item.rating)}
+                    </div>
+                  </div>
+                  <blockquote class="mt-5 text-sm leading-relaxed text-ink-body sm:text-base">
+                    &ldquo;{item.quote}&rdquo;
+                  </blockquote>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+
+        <button
+          type="button"
+          data-slider-next
+          aria-label="Next testimonial"
+          class="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-ink-heading shadow-xs transition hover:border-brand-orange hover:text-brand-orange focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange sm:inline-flex"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile prev/next + All 4 Dots (always visible across all breakpoints) -->
+      <div class="mt-6 flex items-center justify-center gap-4">
+        <button
+          type="button"
+          data-slider-prev
+          aria-label="Previous testimonial"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-ink-heading shadow-xs transition hover:border-brand-orange hover:text-brand-orange focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange sm:hidden"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <div class="flex items-center justify-center gap-2.5" role="tablist" aria-label="Select testimonial">
+          {
+            TESTIMONIALS.map((item, idx) => (
+              <button
+                type="button"
+                role="tab"
+                data-slider-dot
+                data-index={idx}
+                aria-label={`Show testimonial ${idx + 1} from ${item.name}`}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'h-2.5 rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2',
+                  idx === 0
+                    ? 'w-8 bg-brand-orange'
+                    : 'w-2.5 bg-slate-300 hover:bg-orange-300',
+                ]}
+              />
+            ))
+          }
+        </div>
+
+        <button
+          type="button"
+          data-slider-next
+          aria-label="Next testimonial"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-ink-heading shadow-xs transition hover:border-brand-orange hover:text-brand-orange focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange sm:hidden"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const sliderRoot = document.querySelector<HTMLElement>('[data-testimonial-slider]');
+  if (sliderRoot) {
+    const track = sliderRoot.querySelector<HTMLElement>('[data-slider-track]');
+    const cards = Array.from(sliderRoot.querySelectorAll<HTMLElement>('[data-slider-card]'));
+    const dots = Array.from(sliderRoot.querySelectorAll<HTMLButtonElement>('[data-slider-dot]'));
+    const prevButtons = Array.from(sliderRoot.querySelectorAll<HTMLButtonElement>('[data-slider-prev]'));
+    const nextButtons = Array.from(sliderRoot.querySelectorAll<HTMLButtonElement>('[data-slider-next]'));
+
+    let currentIndex = 0;
+    let scrollSyncTimer: number | undefined;
+    let isProgrammaticScroll = false;
+
+    function setActiveVisuals(index: number) {
+      currentIndex = index;
+
+      cards.forEach((card, idx) => {
+        const active = idx === index;
+        card.classList.toggle('border-brand-orange', active);
+        card.classList.toggle('bg-white', active);
+        card.classList.toggle('shadow-md', active);
+        card.classList.toggle('border-slate-200/80', !active);
+        card.classList.toggle('bg-surface-slate', !active);
+        card.classList.toggle('shadow-xs', !active);
+      });
+
+      dots.forEach((dot, idx) => {
+        const active = idx === index;
+        dot.setAttribute('aria-selected', String(active));
+        dot.classList.toggle('w-8', active);
+        dot.classList.toggle('bg-brand-orange', active);
+        dot.classList.toggle('w-2.5', !active);
+        dot.classList.toggle('bg-slate-300', !active);
+      });
+    }
+
+    function goToSlide(index: number) {
+      if (!track || cards.length === 0) return;
+      const normalized = ((index % cards.length) + cards.length) % cards.length;
+      setActiveVisuals(normalized);
+
+      const targetCard = cards[normalized];
+      const maxScrollLeft = Math.max(0, track.scrollWidth - track.clientWidth);
+      const desiredLeft = Math.min(
+        maxScrollLeft,
+        Math.max(0, targetCard.offsetLeft - (track.clientWidth - targetCard.clientWidth) / 2),
+      );
+
+      isProgrammaticScroll = true;
+      track.scrollTo({ left: desiredLeft, behavior: 'smooth' });
+      window.setTimeout(() => {
+        isProgrammaticScroll = false;
+      }, 450);
+    }
+
+    function syncFromScrollPosition() {
+      if (!track || cards.length === 0 || isProgrammaticScroll) return;
+
+      // If scrolled all the way to the start or end, lock to first/last card
+      if (track.scrollLeft <= 8) {
+        setActiveVisuals(0);
+        return;
+      }
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 8) {
+        setActiveVisuals(cards.length - 1);
+        return;
+      }
+
+      const trackCenter = track.scrollLeft + track.clientWidth / 2;
+      let closestIdx = 0;
+      let closestDistance = Number.POSITIVE_INFINITY;
+
+      cards.forEach((card, idx) => {
+        const cardCenter = card.offsetLeft + card.clientWidth / 2;
+        const distance = Math.abs(trackCenter - cardCenter);
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestIdx = idx;
+        }
+      });
+
+      setActiveVisuals(closestIdx);
+    }
+
+    prevButtons.forEach((btn) => {
+      btn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    });
+
+    nextButtons.forEach((btn) => {
+      btn.addEventListener('click', () => goToSlide(currentIndex + 1));
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.dataset.index ?? '0');
+        goToSlide(idx);
+      });
+    });
+
+    track?.addEventListener('scroll', () => {
+      window.clearTimeout(scrollSyncTimer);
+      scrollSyncTimer = window.setTimeout(syncFromScrollPosition, 80);
+    });
+
+    track?.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        goToSlide(currentIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        goToSlide(currentIndex + 1);
+      }
+    });
+  }
+</script>

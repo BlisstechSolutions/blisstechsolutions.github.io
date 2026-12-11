@@ -1,0 +1,354 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { FEED_ARTICLES, FEED_CATEGORIES } from '../../data/feeds';
+import feedHeroImg from '../../assets/images/feed-hero-illustration.webp';
+
+function getCategoryCount(category: (typeof FEED_CATEGORIES)[number]): number {
+  if (category === 'All News') return FEED_ARTICLES.length;
+  return FEED_ARTICLES.filter((article) => article.category === category).length;
+}
+---
+
+<BaseLayout
+  title="News & Product Updates | Blisstech Solutions"
+  description="Stay informed with the latest developments, product launches, announcements, and insights from Blisstech Solutions Pvt. Ltd."
+  breadcrumbs={[{ name: 'Feeds', path: '/feeds' }]}
+>
+  <!-- Feeds Hero -->
+  <section class="border-b border-slate-200 bg-gradient-to-b from-surface-slate to-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center rounded-full bg-orange-50 px-3.5 py-1 text-xs font-semibold tracking-wide text-brand-orange ring-1 ring-orange-200">
+            Newsroom &amp; Product Updates
+          </span>
+          <h1 class="mt-4 font-heading text-4xl font-bold tracking-tight text-ink-heading sm:text-5xl">
+            Latest News &amp; Updates.
+          </h1>
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-body sm:text-lg">
+            Stay informed with the latest developments, announcements, and insights from Blisstech
+            Solutions. Discover our innovations, product launches, and company milestones.
+          </p>
+        </div>
+
+        <div class="flex justify-center lg:col-span-5 lg:justify-end">
+          <div class="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm">
+            <Image
+              src={feedHeroImg}
+              alt="Blisstech Solutions news, announcements, and product updates illustration"
+              width={440}
+              height={320}
+              loading="eager"
+              class="h-52 w-auto object-contain sm:h-64"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter & Search Explorer -->
+  <section aria-label="Filter and search news updates" class="bg-surface-slate py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-6">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <!-- Category Tabs -->
+          <div
+            role="tablist"
+            aria-label="Filter updates by category"
+            class="flex flex-wrap gap-2"
+          >
+            {
+              FEED_CATEGORIES.map((category, index) => {
+                const count = getCategoryCount(category);
+                const isFirst = index === 0;
+                return (
+                  <button
+                    type="button"
+                    role="tab"
+                    data-feed-tab={category}
+                    aria-selected={isFirst ? 'true' : 'false'}
+                    class:list={[
+                      'inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange',
+                      isFirst
+                        ? 'border-ink-heading bg-ink-heading text-white shadow-xs'
+                        : 'border-slate-200 bg-surface-slate text-ink-body hover:border-slate-300 hover:text-ink-heading',
+                    ]}
+                  >
+                    <span>{category}</span>
+                    <span
+                      data-tab-badge
+                      class:list={[
+                        'rounded-md px-2 py-0.5 text-xs font-bold',
+                        isFirst
+                          ? 'bg-white/20 text-white'
+                          : 'bg-slate-200/80 text-ink-heading',
+                      ]}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })
+            }
+          </div>
+
+          <!-- Live Search Input -->
+          <div class="relative w-full lg:max-w-sm">
+            <label for="feed-search" class="sr-only">Search news, topics, or tags</label>
+            <svg
+              class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+              id="feed-search"
+              type="search"
+              placeholder="Search news, topics, or tags..."
+              autocomplete="off"
+              class="w-full rounded-xl border border-slate-300 bg-surface-slate py-2.5 pl-10 pr-10 text-sm text-ink-heading placeholder:text-slate-400 focus:border-brand-orange focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange/20 [&::-webkit-search-cancel-button]:hidden"
+            />
+            <button
+              id="feed-search-clear"
+              type="button"
+              aria-label="Clear search"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-ink-heading"
+            >
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-ink-body sm:text-sm">
+          <p id="feed-results-status" aria-live="polite">
+            Showing {FEED_ARTICLES.length} of {FEED_ARTICLES.length} updates
+          </p>
+          <button
+            id="feed-reset-filters"
+            type="button"
+            class="hidden font-semibold text-brand-orange hover:underline"
+          >
+            Reset filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Articles Grid -->
+      <div id="feed-grid" class="mt-8 grid gap-8 md:grid-cols-2">
+        {
+          FEED_ARTICLES.map((article) => {
+            const searchableText = [
+              article.title,
+              article.excerpt,
+              article.category,
+              article.author.name,
+              ...article.tags,
+            ]
+              .join(' ')
+              .toLowerCase();
+
+            return (
+              <article
+                data-feed-card
+                data-category={article.category}
+                data-search={searchableText}
+                class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition hover:-translate-y-0.5 hover:border-brand-orange/40 hover:shadow-md"
+              >
+                <a href={`/feeds/${article.slug}`} class="relative block aspect-[16/9] overflow-hidden bg-slate-100">
+                  <Image
+                    src={article.coverImage}
+                    alt={article.coverAlt}
+                    width={640}
+                    height={360}
+                    loading="lazy"
+                    class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                  />
+                  <span class="absolute left-4 top-4 rounded-md bg-surface-dark/90 px-2.5 py-1 text-[11px] font-bold tracking-wider text-white">
+                    {article.badge}
+                  </span>
+                </a>
+
+                <div class="flex flex-1 flex-col p-6 sm:p-7">
+                  <!-- Author & Date Row -->
+                  <div class="flex items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div class="flex items-center gap-3">
+                      <Image
+                        src={article.author.avatar}
+                        alt={`${article.author.name}, ${article.author.role}`}
+                        width={40}
+                        height={40}
+                        loading="lazy"
+                        class="h-10 w-10 rounded-full object-cover ring-1 ring-slate-200"
+                      />
+                      <div>
+                        <p class="text-sm font-semibold text-ink-heading">{article.author.name}</p>
+                        <p class="text-xs text-ink-body">{article.author.role}</p>
+                      </div>
+                    </div>
+
+                    <div class="text-right text-xs text-ink-body">
+                      <time datetime={article.publishedIso} class="block font-medium text-ink-heading">
+                        {article.publishedAt}
+                      </time>
+                      <span>{article.readTime}</span>
+                    </div>
+                  </div>
+
+                  <h2 class="mt-5 font-heading text-xl font-bold leading-snug text-ink-heading sm:text-2xl">
+                    <a
+                      href={`/feeds/${article.slug}`}
+                      class="transition group-hover:text-brand-orange"
+                    >
+                      {article.title}
+                    </a>
+                  </h2>
+
+                  <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-body sm:text-base">
+                    {article.excerpt}
+                  </p>
+
+                  <div class="mt-5 flex flex-wrap gap-2">
+                    {article.tags.map((tag) => (
+                      <span class="rounded-lg bg-surface-slate px-2.5 py-1 text-xs font-medium text-ink-body ring-1 ring-slate-200/80">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-brand-teal">
+                      {article.category}
+                    </span>
+                    <a
+                      href={`/feeds/${article.slug}`}
+                      class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-orange transition hover:gap-2"
+                    >
+                      Read article
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <!-- Empty State -->
+      <div
+        id="feed-empty-state"
+        class="mt-8 hidden rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center"
+      >
+        <p class="font-heading text-lg font-bold text-ink-heading">
+          No updates match your current filter
+        </p>
+        <p class="mt-2 text-sm text-ink-body">
+          Try clearing your search term or switching back to All News.
+        </p>
+        <button
+          id="feed-empty-reset"
+          type="button"
+          class="mt-5 inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-6 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:opacity-95"
+        >
+          Show All News
+        </button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-feed-tab]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-feed-card]'));
+  const searchInput = document.getElementById('feed-search') as HTMLInputElement | null;
+  const clearSearchBtn = document.getElementById('feed-search-clear') as HTMLButtonElement | null;
+  const statusEl = document.getElementById('feed-results-status');
+  const resetBtn = document.getElementById('feed-reset-filters') as HTMLButtonElement | null;
+  const emptyResetBtn = document.getElementById('feed-empty-reset') as HTMLButtonElement | null;
+  const emptyState = document.getElementById('feed-empty-state');
+
+  let activeCategory = 'All News';
+  const totalCount = cards.length;
+
+  function setTabStyles(selectedCategory: string) {
+    tabs.forEach((tab) => {
+      const isSelected = tab.dataset.feedTab === selectedCategory;
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.classList.toggle('border-ink-heading', isSelected);
+      tab.classList.toggle('bg-ink-heading', isSelected);
+      tab.classList.toggle('text-white', isSelected);
+      tab.classList.toggle('shadow-xs', isSelected);
+
+      tab.classList.toggle('border-slate-200', !isSelected);
+      tab.classList.toggle('bg-surface-slate', !isSelected);
+      tab.classList.toggle('text-ink-body', !isSelected);
+
+      const badge = tab.querySelector<HTMLElement>('[data-tab-badge]');
+      if (badge) {
+        badge.classList.toggle('bg-white/20', isSelected);
+        badge.classList.toggle('text-white', isSelected);
+        badge.classList.toggle('bg-slate-200/80', !isSelected);
+        badge.classList.toggle('text-ink-heading', !isSelected);
+      }
+    });
+  }
+
+  function applyFeedFilters() {
+    const query = (searchInput?.value ?? '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const cardCategory = card.dataset.category ?? '';
+      const cardSearch = card.dataset.search ?? '';
+      const matchesCategory = activeCategory === 'All News' || cardCategory === activeCategory;
+      const matchesQuery = query === '' || cardSearch.includes(query);
+      const visible = matchesCategory && matchesQuery;
+
+      card.classList.toggle('hidden', !visible);
+      if (visible) visibleCount++;
+    });
+
+    if (statusEl) {
+      statusEl.textContent = `Showing ${visibleCount} of ${totalCount} updates`;
+    }
+
+    const isFiltered = activeCategory !== 'All News' || query !== '';
+    resetBtn?.classList.toggle('hidden', !isFiltered);
+    clearSearchBtn?.classList.toggle('hidden', query === '');
+    emptyState?.classList.toggle('hidden', visibleCount > 0);
+  }
+
+  function resetAllFilters() {
+    activeCategory = 'All News';
+    if (searchInput) searchInput.value = '';
+    setTabStyles(activeCategory);
+    applyFeedFilters();
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      activeCategory = tab.dataset.feedTab ?? 'All News';
+      setTabStyles(activeCategory);
+      applyFeedFilters();
+    });
+  });
+
+  searchInput?.addEventListener('input', applyFeedFilters);
+  clearSearchBtn?.addEventListener('click', () => {
+    if (searchInput) {
+      searchInput.value = '';
+      searchInput.focus();
+    }
+    applyFeedFilters();
+  });
+  resetBtn?.addEventListener('click', resetAllFilters);
+  emptyResetBtn?.addEventListener('click', resetAllFilters);
+</script>

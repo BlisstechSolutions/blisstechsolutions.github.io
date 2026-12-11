@@ -1,0 +1,431 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { CAREER_STATS, JOB_LISTINGS, WHY_WORK_ITEMS } from '../data/careers';
+import careerTeamworkImg from '../assets/images/career-teamwork.webp';
+---
+
+<BaseLayout
+  title="Careers at Blisstech Solutions | Join Our Tech Team"
+  description="Explore career opportunities at Blisstech Solutions Pvt. Ltd. Discover our collaborative culture, competitive benefits, and open roles."
+  breadcrumbs={[{ name: 'Careers', path: '/careers' }]}
+>
+  <!-- Careers Hero -->
+  <section class="border-b border-slate-200 bg-gradient-to-b from-surface-slate to-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center rounded-full bg-orange-50 px-3.5 py-1 text-xs font-semibold tracking-wide text-brand-orange ring-1 ring-orange-200">
+            Careers at Blisstech Solutions
+          </span>
+          <h1 class="mt-4 font-heading text-4xl font-bold tracking-tight text-ink-heading sm:text-5xl">
+            Join Our Team.
+          </h1>
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-body sm:text-lg">
+            We&apos;re building the future of practical digital products and looking for passionate
+            individuals to join us on this journey. Discover opportunities to grow your career and
+            make a real impact.
+          </p>
+
+          <!-- Stats Strip -->
+          <div class="mt-8 grid grid-cols-3 gap-3 sm:gap-5 max-w-xl">
+            {
+              CAREER_STATS.map((stat) => (
+                <div class="rounded-2xl border border-orange-200/70 bg-gradient-to-b from-orange-50/70 to-white p-4 text-center shadow-xs sm:p-5">
+                  <p class="font-heading text-2xl font-bold text-brand-orange sm:text-3xl">
+                    {stat.value}
+                  </p>
+                  <p class="mt-1 text-xs font-medium text-ink-heading sm:text-sm">{stat.label}</p>
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href="#open-positions"
+              class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-7 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
+            >
+              View Open Positions
+            </a>
+            <a
+              href={`mailto:${SITE.hrEmail}`}
+              class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-ink-heading transition hover:bg-slate-50"
+            >
+              Send Your Resume
+            </a>
+          </div>
+        </div>
+
+        <div class="flex justify-center lg:col-span-5">
+          <div class="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm">
+            <Image
+              src={careerTeamworkImg}
+              alt="Blisstech Solutions team members collaborating together"
+              width={540}
+              height={400}
+              loading="eager"
+              class="h-auto w-full max-w-md object-contain"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Work With Us -->
+  <section aria-labelledby="why-work-heading" class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="inline-flex items-center rounded-full bg-teal-50 px-3.5 py-1 text-xs font-semibold tracking-wide text-brand-teal ring-1 ring-teal-200">
+          Life at Blisstech
+        </span>
+        <h2
+          id="why-work-heading"
+          class="mt-4 font-heading text-3xl font-bold tracking-tight text-ink-heading sm:text-4xl"
+        >
+          Why Work With Us
+        </h2>
+        <p class="mt-3 text-base text-ink-body sm:text-lg">
+          A lean, high-ownership environment where good ideas ship quickly and every contributor
+          matters.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          WHY_WORK_ITEMS.map((item) => (
+            <article class="flex flex-col rounded-2xl border border-slate-200/80 bg-surface-slate p-6 shadow-xs transition hover:border-brand-orange/40 hover:bg-white hover:shadow-md sm:p-7">
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 ring-1 ring-orange-200/70">
+                <Image
+                  src={item.icon}
+                  alt={item.iconAlt}
+                  width={32}
+                  height={32}
+                  loading="lazy"
+                  class="h-7 w-7 object-contain"
+                />
+              </div>
+              <h3 class="mt-5 font-heading text-xl font-bold text-ink-heading">{item.title}</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-ink-body sm:text-base">
+                {item.description}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Open Positions -->
+  <section id="open-positions" aria-labelledby="positions-heading" class="bg-surface-slate py-16 sm:py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-brand-teal">
+            Hiring Now
+          </span>
+          <h2
+            id="positions-heading"
+            class="mt-2 font-heading text-3xl font-bold tracking-tight text-ink-heading sm:text-4xl"
+          >
+            Open Positions
+          </h2>
+        </div>
+
+        <p id="jobs-count-label" class="text-sm font-medium text-ink-body" aria-live="polite">
+          Showing {JOB_LISTINGS.length} {JOB_LISTINGS.length === 1 ? 'position' : 'positions'}
+        </p>
+      </div>
+
+      <!-- Working Filters -->
+      <div class="mt-8 grid gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:grid-cols-3 sm:items-end sm:p-5">
+        <div>
+          <label for="filter-location" class="block text-xs font-semibold uppercase tracking-wider text-ink-body">
+            Work Location
+          </label>
+          <select
+            id="filter-location"
+            class="mt-1.5 w-full rounded-xl border border-slate-300 bg-surface-slate px-3.5 py-2.5 text-sm font-medium text-ink-heading focus:border-brand-orange focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange/20"
+          >
+            <option value="All">All Locations</option>
+            <option value="Remote">Remote</option>
+            <option value="On-site">On-site</option>
+            <option value="Hybrid">Hybrid</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filter-type" class="block text-xs font-semibold uppercase tracking-wider text-ink-body">
+            Employment Type
+          </label>
+          <select
+            id="filter-type"
+            class="mt-1.5 w-full rounded-xl border border-slate-300 bg-surface-slate px-3.5 py-2.5 text-sm font-medium text-ink-heading focus:border-brand-orange focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange/20"
+          >
+            <option value="All">All Types</option>
+            <option value="Full-time">Full-time</option>
+            <option value="Freelance">Freelance</option>
+            <option value="Part-time">Part-time</option>
+          </select>
+        </div>
+
+        <div class="flex sm:justify-end">
+          <button
+            id="reset-job-filters"
+            type="button"
+            class="hidden w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-ink-heading transition hover:bg-slate-50 sm:w-auto"
+          >
+            Reset Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Job Cards -->
+      <div id="jobs-list" class="mt-6 space-y-5">
+        {
+          JOB_LISTINGS.map((job) => (
+            <article
+              data-job-card
+              data-location={job.location}
+              data-types={job.employmentTypes.join(',')}
+              class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition hover:border-brand-orange/40 hover:shadow-md sm:p-8"
+            >
+              <div class="flex flex-col gap-4 border-b border-slate-100 pb-5 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <span class="inline-flex items-center rounded-full bg-teal-50 px-3 py-0.5 text-xs font-semibold text-brand-teal ring-1 ring-teal-200">
+                    {job.department}
+                  </span>
+                  <h3 class="mt-2.5 font-heading text-2xl font-bold text-ink-heading">
+                    {job.title}
+                  </h3>
+
+                  <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-body">
+                    <span class="inline-flex items-center gap-1.5">
+                      <svg class="h-4 w-4 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                      </svg>
+                      {job.experience}
+                    </span>
+
+                    <span class="inline-flex items-center gap-1.5">
+                      <svg class="h-4 w-4 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                      {job.location}
+                    </span>
+
+                    <span class="inline-flex items-center gap-1.5">
+                      <svg class="h-4 w-4 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      {job.employmentTypes.join(' / ')}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="shrink-0">
+                  <span class="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-ink-body">
+                    <svg class="h-3.5 w-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    Posted: {job.postedDate}
+                  </span>
+                </div>
+              </div>
+
+              <p class="mt-4 text-sm leading-relaxed text-ink-body sm:text-base">{job.summary}</p>
+
+              <!-- Expandable Details -->
+              <div
+                id={`job-details-${job.id}`}
+                data-job-details
+                class="mt-5 hidden space-y-5 rounded-xl border border-slate-200/80 bg-surface-slate p-5"
+              >
+                <div>
+                  <h4 class="font-heading text-sm font-bold uppercase tracking-wider text-ink-heading">
+                    Key Responsibilities
+                  </h4>
+                  <ul class="mt-2.5 space-y-2 text-sm text-ink-body">
+                    {job.responsibilities.map((item) => (
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-orange" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 class="font-heading text-sm font-bold uppercase tracking-wider text-ink-heading">
+                    What We Look For
+                  </h4>
+                  <ul class="mt-2.5 space-y-2 text-sm text-ink-body">
+                    {job.requirements.map((item) => (
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-teal" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 class="font-heading text-sm font-bold uppercase tracking-wider text-ink-heading">
+                    Perks &amp; Benefits
+                  </h4>
+                  <ul class="mt-2.5 space-y-2 text-sm text-ink-body">
+                    {job.benefits.map((item) => (
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-3">
+                  <a
+                    href={`mailto:${SITE.hrEmail}?subject=${encodeURIComponent(`Application: ${job.title}`)}`}
+                    class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:opacity-95"
+                  >
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    Send your resume
+                  </a>
+
+                  <button
+                    type="button"
+                    data-toggle-details
+                    aria-expanded="false"
+                    aria-controls={`job-details-${job.id}`}
+                    class="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-ink-heading transition hover:border-brand-orange hover:text-brand-orange"
+                  >
+                    <span data-toggle-label>See More</span>
+                    <svg
+                      data-toggle-chevron
+                      class="h-4 w-4 transition-transform"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                </div>
+
+                <p class="text-xs text-ink-body sm:text-sm">
+                  Mail:{' '}
+                  <a
+                    href={`mailto:${SITE.hrEmail}`}
+                    class="font-medium text-ink-heading underline decoration-slate-300 underline-offset-2 transition hover:text-brand-orange"
+                  >
+                    {SITE.hrEmail}
+                  </a>
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- Empty Filter State -->
+      <div
+        id="jobs-empty-state"
+        class="mt-6 hidden rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center"
+      >
+        <p class="font-heading text-lg font-bold text-ink-heading">
+          No open positions match the selected filters
+        </p>
+        <p class="mt-2 text-sm text-ink-body">
+          Try resetting your filters or send your resume directly to{' '}
+          <a href={`mailto:${SITE.hrEmail}`} class="font-semibold text-brand-orange hover:underline">
+            {SITE.hrEmail}
+          </a>{' '}
+          for upcoming opportunities.
+        </p>
+        <button
+          id="empty-reset-job-filters"
+          type="button"
+          class="mt-5 inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-ink-heading transition hover:bg-slate-50"
+        >
+          Show All Positions
+        </button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const locationSelect = document.getElementById('filter-location') as HTMLSelectElement | null;
+  const typeSelect = document.getElementById('filter-type') as HTMLSelectElement | null;
+  const resetBtn = document.getElementById('reset-job-filters') as HTMLButtonElement | null;
+  const emptyResetBtn = document.getElementById('empty-reset-job-filters') as HTMLButtonElement | null;
+  const countLabel = document.getElementById('jobs-count-label');
+  const emptyState = document.getElementById('jobs-empty-state');
+  const jobCards = Array.from(document.querySelectorAll<HTMLElement>('[data-job-card]'));
+
+  function applyJobFilters() {
+    const selectedLocation = locationSelect?.value ?? 'All';
+    const selectedType = typeSelect?.value ?? 'All';
+    const isFiltered = selectedLocation !== 'All' || selectedType !== 'All';
+
+    let visibleCount = 0;
+
+    jobCards.forEach((card) => {
+      const cardLocation = card.dataset.location ?? '';
+      const cardTypes = (card.dataset.types ?? '').split(',').map((t) => t.trim());
+
+      const matchesLocation = selectedLocation === 'All' || cardLocation === selectedLocation;
+      const matchesType = selectedType === 'All' || cardTypes.includes(selectedType);
+      const visible = matchesLocation && matchesType;
+
+      card.classList.toggle('hidden', !visible);
+      if (visible) visibleCount++;
+    });
+
+    if (countLabel) {
+      countLabel.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'position' : 'positions'}`;
+    }
+
+    emptyState?.classList.toggle('hidden', visibleCount > 0);
+    resetBtn?.classList.toggle('hidden', !isFiltered);
+  }
+
+  function resetJobFilters() {
+    if (locationSelect) locationSelect.value = 'All';
+    if (typeSelect) typeSelect.value = 'All';
+    applyJobFilters();
+  }
+
+  locationSelect?.addEventListener('change', applyJobFilters);
+  typeSelect?.addEventListener('change', applyJobFilters);
+  resetBtn?.addEventListener('click', resetJobFilters);
+  emptyResetBtn?.addEventListener('click', resetJobFilters);
+
+  jobCards.forEach((card) => {
+    const toggleBtn = card.querySelector<HTMLButtonElement>('[data-toggle-details]');
+    const detailsPanel = card.querySelector<HTMLElement>('[data-job-details]');
+    const labelEl = card.querySelector<HTMLElement>('[data-toggle-label]');
+    const chevronEl = card.querySelector<SVGElement>('[data-toggle-chevron]');
+
+    toggleBtn?.addEventListener('click', () => {
+      if (!detailsPanel) return;
+      const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      const nextExpanded = !isExpanded;
+
+      detailsPanel.classList.toggle('hidden', !nextExpanded);
+      toggleBtn.setAttribute('aria-expanded', String(nextExpanded));
+      if (labelEl) labelEl.textContent = nextExpanded ? 'Show Less' : 'See More';
+      chevronEl?.classList.toggle('rotate-180', nextExpanded);
+    });
+  });
+</script>

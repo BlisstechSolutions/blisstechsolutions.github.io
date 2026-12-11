@@ -1,0 +1,54 @@
+name: 'Build and Verify Astro Site'
+description: 'Installs dependencies, runs Astro typechecking, builds static output, and verifies required routes.'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+        cache: 'npm'
+
+    - name: Install dependencies
+      shell: bash
+      run: npm ci
+
+    - name: Typecheck with Astro Check
+      shell: bash
+      run: npm run check
+
+    - name: Build static site
+      shell: bash
+      run: npm run build
+
+    - name: Verify required build artifacts
+      shell: bash
+      run: |
+        set -euo pipefail
+        required_files=(
+          "dist/index.html"
+          "dist/404.html"
+          "dist/robots.txt"
+          "dist/sitemap-index.xml"
+          "dist/favicon.png"
+          "dist/og-image.png"
+          "dist/about/index.html"
+          "dist/services/index.html"
+          "dist/investors/index.html"
+          "dist/careers/index.html"
+          "dist/feeds/index.html"
+          "dist/contact/index.html"
+          "dist/privacy-policy/index.html"
+          "dist/terms/index.html"
+        )
+
+        for file in "${required_files[@]}"; do
+          if [[ ! -f "$file" ]]; then
+            echo "::error::Missing expected build artifact: $file"
+            exit 1
+          fi
+        done
+
+        echo "Verified ${#required_files[@]} required build artifacts in dist/."
+        du -sh dist/

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found (404) | Blisstech Solutions"
+  description="The page you are looking for could not be found on Blisstech Solutions."
+  noindex={true}
+  breadcrumbs={[{ name: '404', path: '/404' }]}
+>
+  <section class="mx-auto flex max-w-3xl flex-col items-center justify-center px-6 py-24 text-center sm:py-32">
+    <span class="inline-flex items-center rounded-full bg-orange-50 px-3.5 py-1 text-xs font-semibold tracking-wide text-brand-orange ring-1 ring-orange-200">
+      404 · Page Not Found
+    </span>
+    <h1 class="mt-5 font-heading text-4xl font-bold tracking-tight text-ink-heading sm:text-5xl">
+      We couldn&apos;t find that page
+    </h1>
+    <p class="mt-4 max-w-xl text-base leading-relaxed text-ink-body sm:text-lg">
+      The link may be outdated or moved during our website upgrade. Use the links below to jump
+      right back in.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a
+        href="/"
+        class="rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
+      >
+        Back to Home
+      </a>
+      <a
+        href="/services"
+        class="rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-ink-heading transition hover:bg-slate-50"
+      >
+        Explore Services
+      </a>
+      <a
+        href="/contact"
+        class="rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-ink-heading transition hover:bg-slate-50"
+      >
+        Contact Us
+      </a>
+    </div>
+  </section>
+</BaseLayout>
