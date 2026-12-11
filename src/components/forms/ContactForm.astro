@@ -294,11 +294,15 @@ import { SITE } from '../../data/site';
     }
   }
 
+  function getFieldControl(wrapper) {
+    return wrapper?.querySelector('input:not([readonly]), select, textarea') ?? null;
+  }
+
   function showFieldError(fieldName, message) {
     const wrapper = form?.querySelector(`[data-field="${fieldName}"]`);
     if (!wrapper) return;
     const errorEl = wrapper.querySelector('[data-error]');
-    const control = wrapper.querySelector('input, select, textarea');
+    const control = getFieldControl(wrapper);
     if (errorEl) {
       errorEl.textContent = message;
       errorEl.classList.remove('hidden');
@@ -313,7 +317,7 @@ import { SITE } from '../../data/site';
     const wrapper = form?.querySelector(`[data-field="${fieldName}"]`);
     if (!wrapper) return;
     const errorEl = wrapper.querySelector('[data-error]');
-    const control = wrapper.querySelector('input, select, textarea');
+    const control = getFieldControl(wrapper);
     if (errorEl) {
       errorEl.textContent = '';
       errorEl.classList.add('hidden');
@@ -338,7 +342,7 @@ import { SITE } from '../../data/site';
   ['firstName', 'lastName', 'email', 'phone', 'country', 'state', 'message', 'terms'].forEach(
     (name) => {
       const wrapper = form?.querySelector(`[data-field="${name}"]`);
-      const control = wrapper?.querySelector('input, select, textarea');
+      const control = getFieldControl(wrapper);
       control?.addEventListener('input', () => clearFieldError(name));
       control?.addEventListener('change', () => clearFieldError(name));
     },

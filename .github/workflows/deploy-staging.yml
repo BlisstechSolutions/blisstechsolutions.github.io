@@ -1,0 +1,37 @@
+name: Deploy Staging
+
+on:
+  push:
+    branches:
+      - staging
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build & Deploy to Staging VPS
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://staging.blisstechsolutions.in
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and verify Astro site
+        uses: ./.github/actions/build-site
+
+      - name: Deploy to Staging VPS
+        uses: ./.github/actions/deploy-vps
+        with:
+          vps_host: ${{ secrets.VPS_HOST }}
+          vps_user: ${{ secrets.VPS_USER }}
+          vps_port: ${{ secrets.VPS_PORT || '22' }}
+          vps_ssh_key: ${{ secrets.VPS_SSH_KEY }}
+          vps_known_hosts: ${{ secrets.VPS_SSH_KNOWN_HOSTS }}
+          target_dir: ${{ secrets.VPS_STAGING_DIR || '/var/www/staging.blisstechsolutions.in' }}
+          environment_name: Staging
+          environment_url: https://staging.blisstechsolutions.in

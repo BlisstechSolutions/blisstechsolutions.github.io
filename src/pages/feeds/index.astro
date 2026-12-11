@@ -112,7 +112,7 @@ function getCategoryCount(category: (typeof FEED_CATEGORIES)[number]): number {
               type="search"
               placeholder="Search news, topics, or tags..."
               autocomplete="off"
-              class="w-full rounded-xl border border-slate-300 bg-surface-slate py-2.5 pl-10 pr-10 text-sm text-ink-heading placeholder:text-slate-400 focus:border-brand-orange focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange/20"
+              class="w-full rounded-xl border border-slate-300 bg-surface-slate py-2.5 pl-10 pr-10 text-sm text-ink-heading placeholder:text-slate-400 focus:border-brand-orange focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange/20 [&::-webkit-search-cancel-button]:hidden"
             />
             <button
               id="feed-search-clear"
