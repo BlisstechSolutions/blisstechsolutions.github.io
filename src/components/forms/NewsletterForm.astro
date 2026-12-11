@@ -1,0 +1,164 @@
+---
+import { Image } from 'astro:assets';
+import newsletterImg from '../../assets/images/newsletter-illustration.webp';
+---
+
+<section aria-labelledby="newsletter-heading" class="bg-surface-slate py-16 sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- CTA Banner -->
+    <div class="mb-12 flex flex-col items-start justify-between gap-6 rounded-3xl bg-gradient-to-r from-surface-dark via-slate-900 to-slate-800 p-8 text-white shadow-lg sm:p-10 lg:flex-row lg:items-center">
+      <div class="max-w-2xl">
+        <span class="text-xs font-semibold uppercase tracking-widest text-brand-teal">
+          Ready to Build?
+        </span>
+        <h2 class="mt-2 font-heading text-2xl font-bold text-white sm:text-3xl">
+          Let&apos;s turn your next product or infrastructure goal into reality.
+        </h2>
+        <p class="mt-2 text-sm text-slate-300 sm:text-base">
+          Talk to our engineering and design team for web/app builds, AI-assisted UX, or 24/7
+          managed support.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/contact"
+          class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
+        >
+          Talk to Our Team
+        </a>
+        <a
+          href="/investors"
+          class="inline-flex items-center justify-center rounded-full border border-slate-600 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+        >
+          Investor Corner
+        </a>
+      </div>
+    </div>
+
+    <!-- Newsletter Subscription -->
+    <div class="grid items-center gap-8 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-10 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <h2
+          id="newsletter-heading"
+          class="font-heading text-2xl font-bold tracking-tight text-ink-heading sm:text-3xl"
+        >
+          Subscribe to Our Newsletter
+        </h2>
+        <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-ink-body sm:text-base">
+          Stay up-to-date with our latest product launches, tech insights, and exclusive updates.
+        </p>
+
+        <form id="newsletter-form" class="mt-6 max-w-lg" novalidate>
+          <!-- Honeypot for basic spam filtering -->
+          <div class="hidden" aria-hidden="true">
+            <label for="newsletter-hp">Website</label>
+            <input id="newsletter-hp" type="text" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <input
+              id="newsletter-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="Enter your email address"
+              class="w-full flex-1 rounded-full border border-slate-300 bg-surface-slate px-5 py-3 text-sm text-ink-heading placeholder:text-slate-400 focus:border-brand-orange focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange/20"
+            />
+            <button
+              type="submit"
+              id="newsletter-submit"
+              class="inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-7 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              Subscribe
+            </button>
+          </div>
+
+          <p
+            id="newsletter-status"
+            role="status"
+            aria-live="polite"
+            class="mt-3 hidden rounded-xl px-4 py-2.5 text-sm font-medium"
+          ></p>
+        </form>
+      </div>
+
+      <div class="flex justify-center lg:col-span-5 lg:justify-end">
+        <Image
+          src={newsletterImg}
+          alt="Newsletter updates illustration"
+          width={360}
+          height={260}
+          loading="lazy"
+          class="h-48 w-auto object-contain sm:h-56"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const NEWSLETTER_ENDPOINT =
+    'https://script.google.com/macros/s/AKfycbzMZlPR9-SCwPXqKl0_FGVP3sQOAUXmFVVUppT9Rndgi3JVN8mGnP_R3xJivYnRJI4/exec';
+
+  const form = document.getElementById('newsletter-form') as HTMLFormElement | null;
+  const emailInput = document.getElementById('newsletter-email') as HTMLInputElement | null;
+  const honeypotInput = document.getElementById('newsletter-hp') as HTMLInputElement | null;
+  const submitBtn = document.getElementById('newsletter-submit') as HTMLButtonElement | null;
+  const statusEl = document.getElementById('newsletter-status') as HTMLElement | null;
+
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+  function showStatus(message: string, kind: 'success' | 'error') {
+    if (!statusEl) return;
+    statusEl.textContent = message;
+    statusEl.className =
+      kind === 'success'
+        ? 'mt-3 rounded-xl border border-teal-200 bg-teal-50 px-4 py-2.5 text-sm font-medium text-teal-800'
+        : 'mt-3 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-medium text-red-700';
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!emailInput || !submitBtn) return;
+
+    if (honeypotInput && honeypotInput.value.trim() !== '') {
+      showStatus('Thank you for subscribing to our newsletter!', 'success');
+      form.reset();
+      return;
+    }
+
+    const email = emailInput.value.trim();
+    if (!email) {
+      showStatus('Please enter your email address.', 'error');
+      emailInput.focus();
+      return;
+    }
+    if (!emailRegex.test(email)) {
+      showStatus('Please enter a valid email address.', 'error');
+      emailInput.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Subscribing...';
+
+    try {
+      await fetch(NEWSLETTER_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ email }),
+      });
+
+      showStatus('Thank you for subscribing to our newsletter!', 'success');
+      form.reset();
+    } catch {
+      showStatus('Unable to subscribe right now. Please try again shortly.', 'error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Subscribe';
+    }
+  });
+</script>

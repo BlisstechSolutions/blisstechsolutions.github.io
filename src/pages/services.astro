@@ -1,0 +1,292 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  CORE_SERVICES,
+  GROWTH_SERVICES,
+  INFRASTRUCTURE_PILLARS,
+  MAINTENANCE_POINTS,
+} from '../data/core';
+import foundationIllustrationImg from '../assets/images/foundation-illustration.webp';
+import maintenanceIconImg from '../assets/images/maintenance-icon.png';
+import maintenanceIllustrationImg from '../assets/images/maintenance-illustration.webp';
+---
+
+<BaseLayout
+  title="Services — App, Web, UI/UX & Infrastructure | Blisstech Solutions"
+  description="End-to-end digital technology services by Blisstech Solutions: App & Web Development, UI/UX & AI Design, IT Consulting, Managed Infrastructure, SSL, and 24/7 Maintenance."
+  breadcrumbs={[{ name: 'Services', path: '/services' }]}
+>
+  <!-- Page Hero -->
+  <section class="border-b border-slate-200 bg-gradient-to-b from-surface-slate to-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center rounded-full bg-orange-50 px-3.5 py-1 text-xs font-semibold tracking-wide text-brand-orange ring-1 ring-orange-200">
+          Technology &amp; Engineering Services
+        </span>
+        <h1 class="mt-4 font-heading text-4xl font-bold tracking-tight text-ink-heading sm:text-5xl">
+          Our High-Value Digital Services
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-ink-body sm:text-lg">
+          From designing engaging interfaces to developing robust applications and managing
+          24/7 production infrastructure, we deliver end-to-end technology services for growing
+          businesses.
+        </p>
+
+        <nav aria-label="Service categories" class="mt-8 flex flex-wrap gap-2.5">
+          <a
+            href="#core-services"
+            class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-ink-heading transition hover:border-brand-orange hover:text-brand-orange sm:text-sm"
+          >
+            Core Services
+          </a>
+          <a
+            href="#infrastructure"
+            class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-ink-heading transition hover:border-brand-orange hover:text-brand-orange sm:text-sm"
+          >
+            Foundation &amp; Infrastructure
+          </a>
+          <a
+            href="#growth"
+            class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-ink-heading transition hover:border-brand-orange hover:text-brand-orange sm:text-sm"
+          >
+            Growth &amp; Optimization
+          </a>
+          <a
+            href="#maintenance"
+            class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-ink-heading transition hover:border-brand-orange hover:text-brand-orange sm:text-sm"
+          >
+            Maintenance &amp; Evolution
+          </a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Services -->
+  <section id="core-services" class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <span class="text-xs font-semibold uppercase tracking-widest text-brand-teal">
+          01 · Product &amp; Design
+        </span>
+        <h2 class="mt-2 font-heading text-3xl font-bold tracking-tight text-ink-heading sm:text-4xl">
+          Core Services
+        </h2>
+        <p class="mt-3 text-base text-ink-body">
+          Practical engineering and design built to move founders and businesses from idea to
+          reliable production.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {
+          CORE_SERVICES.map((service) => (
+            <article
+              id={service.id}
+              class="flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-surface-slate shadow-xs transition hover:border-brand-orange/40 hover:shadow-md"
+            >
+              <div class="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                <Image
+                  src={service.image}
+                  alt={service.imageAlt}
+                  width={640}
+                  height={400}
+                  loading="lazy"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <h3 class="font-heading text-xl font-bold text-ink-heading">{service.title}</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-ink-body">{service.summary}</p>
+                <ul class="mt-5 space-y-2 border-t border-slate-200/70 pt-4 text-sm text-ink-body">
+                  {service.highlights.map((item) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-orange" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Foundation & Infrastructure -->
+  <section id="infrastructure" class="bg-surface-slate py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <span class="text-xs font-semibold uppercase tracking-widest text-brand-teal">
+            02 · Reliable Hosting &amp; Security
+          </span>
+          <h2 class="mt-2 font-heading text-3xl font-bold tracking-tight text-ink-heading sm:text-4xl">
+            Foundation &amp; Infrastructure
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-ink-body">
+            Rock-solid servers, encrypted custom domains, proactive monitoring, and timely security
+            updates—so your digital products stay fast, secure, and always reachable.
+          </p>
+          <div class="mt-8 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6">
+            <Image
+              src={foundationIllustrationImg}
+              alt="Managed cloud infrastructure and uptime monitoring illustration"
+              width={480}
+              height={320}
+              loading="lazy"
+              class="mx-auto h-56 w-auto object-contain"
+            />
+          </div>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2 lg:col-span-7">
+          {
+            INFRASTRUCTURE_PILLARS.map((pillar) => (
+              <article class="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 ring-1 ring-teal-200/70">
+                  <Image
+                    src={pillar.icon}
+                    alt={pillar.iconAlt}
+                    width={32}
+                    height={32}
+                    loading="lazy"
+                    class="h-7 w-7 object-contain"
+                  />
+                </div>
+                <h3 class="mt-4 font-heading text-lg font-bold text-ink-heading">{pillar.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-body">{pillar.description}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Growth & Optimization -->
+  <section id="growth" class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="text-xs font-semibold uppercase tracking-widest text-brand-orange">
+          03 · Conversion &amp; Commerce
+        </span>
+        <h2 class="mt-2 font-heading text-3xl font-bold tracking-tight text-ink-heading sm:text-4xl">
+          Growth &amp; Optimization
+        </h2>
+        <p class="mt-3 text-base text-ink-body">
+          Accelerate user engagement and online revenue with AI-assisted UX audits and tailored
+          ecommerce engineering.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-8 md:grid-cols-2">
+        {
+          GROWTH_SERVICES.map((item) => (
+            <article class="rounded-2xl border border-slate-200/80 bg-surface-slate p-6 shadow-xs sm:p-8">
+              <div class="flex items-center gap-4">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-50 ring-1 ring-orange-200/80">
+                  <Image
+                    src={item.icon}
+                    alt={item.iconAlt}
+                    width={32}
+                    height={32}
+                    loading="lazy"
+                    class="h-7 w-7 object-contain"
+                  />
+                </div>
+                <h3 class="font-heading text-2xl font-bold text-ink-heading">{item.title}</h3>
+              </div>
+
+              <ul class="mt-6 space-y-3">
+                {item.points.map((point) => (
+                  <li class="flex items-start gap-3 text-sm text-ink-body sm:text-base">
+                    <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand-teal" aria-hidden="true" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Maintenance & Evolution -->
+  <section id="maintenance" class="bg-surface-slate py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-10 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-10 lg:grid-cols-12">
+        <div class="flex justify-center lg:col-span-5">
+          <Image
+            src={maintenanceIllustrationImg}
+            alt="Ongoing software maintenance and deployment pipelines"
+            width={440}
+            height={340}
+            loading="lazy"
+            class="h-64 w-auto object-contain sm:h-72"
+          />
+        </div>
+
+        <div class="lg:col-span-7">
+          <span class="text-xs font-semibold uppercase tracking-widest text-brand-teal">
+            04 · Continuous Delivery
+          </span>
+          <h2 class="mt-2 font-heading text-3xl font-bold tracking-tight text-ink-heading sm:text-4xl">
+            Maintenance &amp; Evolution
+          </h2>
+
+          <div class="mt-6 rounded-2xl border border-slate-200 bg-surface-slate p-6">
+            <div class="flex items-center gap-3">
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-white ring-1 ring-slate-200">
+                <Image
+                  src={maintenanceIconImg}
+                  alt="Deployments and fixes icon"
+                  width={28}
+                  height={28}
+                  loading="lazy"
+                  class="h-6 w-6 object-contain"
+                />
+              </div>
+              <h3 class="font-heading text-xl font-bold text-ink-heading">Deployments &amp; Fixes</h3>
+            </div>
+
+            <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+              {
+                MAINTENANCE_POINTS.map((point) => (
+                  <li class="flex items-start gap-2.5 text-sm text-ink-body">
+                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-orange" aria-hidden="true" />
+                    <span>{point}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="bg-surface-dark py-16 text-white">
+    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="font-heading text-3xl font-bold text-white">
+          Need a reliable tech partner for your next build?
+        </h2>
+        <p class="mt-2 text-base text-slate-300">
+          Share your goals with our team and get a pragmatic roadmap tailored to your timeline and
+          budget.
+        </p>
+      </div>
+      <a
+        href="/contact"
+        class="inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
+      >
+        Talk to Our Team
+      </a>
+    </div>
+  </section>
+</BaseLayout>

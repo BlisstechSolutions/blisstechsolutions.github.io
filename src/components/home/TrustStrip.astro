@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import startupIndiaImg from '../../assets/images/startupindia.webp';
+import msmeDarkImg from '../../assets/images/msme-dark.webp';
+---
+
+<section aria-label="Recognitions and Trust" class="border-b border-slate-200 bg-surface-slate">
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 py-8 sm:px-6 lg:flex-row lg:px-8">
+    <div class="text-center lg:text-left">
+      <p class="text-xs font-semibold uppercase tracking-widest text-brand-teal">
+        Recognized &amp; Registered
+      </p>
+      <p class="mt-1 text-sm text-ink-body sm:text-base">
+        Registered MSME &amp; Startup India recognized technology company contributing to India&apos;s
+        digital ecosystem.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-8">
+      <a
+        href="https://www.startupindia.gov.in/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Startup India Official Portal"
+        class="flex items-center rounded-xl border border-slate-200 bg-white px-5 py-3 shadow-xs transition hover:border-brand-orange/40 hover:shadow-sm"
+      >
+        <Image
+          src={startupIndiaImg}
+          alt="Startup India"
+          width={160}
+          height={48}
+          loading="eager"
+          class="h-9 w-auto object-contain"
+        />
+      </a>
+      <a
+        href="https://msme.gov.in/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Ministry of MSME Official Portal"
+        class="flex items-center rounded-xl border border-slate-200 bg-white px-5 py-3 shadow-xs transition hover:border-brand-teal/40 hover:shadow-sm"
+      >
+        <Image
+          src={msmeDarkImg}
+          alt="MSME India"
+          width={110}
+          height={48}
+          loading="eager"
+          class="h-9 w-auto object-contain"
+        />
+      </a>
+    </div>
+  </div>
+</section>

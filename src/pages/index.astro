@@ -1,36 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import TrustStrip from '../components/home/TrustStrip.astro';
+import FlagshipProducts from '../components/home/FlagshipProducts.astro';
+import ServicesGrid from '../components/home/ServicesGrid.astro';
+import AozoomShowcase from '../components/home/AozoomShowcase.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import NewsletterForm from '../components/forms/NewsletterForm.astro';
 ---
 
 <BaseLayout
   title="Blisstech Solutions — Digital Tech Services & SaaS Products"
-  description="Build Smart. Support Lean. Scale Fast. Digital technology services, managed infrastructure, and homegrown SaaS products (Servoji & BlissMeeting) by Blisstech Solutions Pvt. Ltd."
+  description="Build Smart. Support Lean. Scale Fast. Digital technology services, managed infrastructure, Aozoom case study, and homegrown SaaS products (Servoji & BlissMeeting) by Blisstech Solutions Pvt. Ltd."
 >
-  <section class="mx-auto flex max-w-5xl flex-col items-start justify-center px-6 py-20 sm:py-28">
-    <span class="inline-flex items-center rounded-full bg-surface-slate px-3 py-1 text-xs font-semibold tracking-wide text-brand-teal ring-1 ring-slate-200">
-      Phase 2 · Shared Layout, Optimized Assets &amp; SEO Ready
-    </span>
-    <h1 class="mt-5 font-heading text-4xl font-bold tracking-tight text-ink-heading sm:text-5xl">
-      Build Smart. Support Lean. Scale Fast.
-    </h1>
-    <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-body sm:text-lg">
-      Digital tech services + homegrown products that solve real-world problems. Shared Navbar,
-      Footer, SEO metadata, JSON-LD structured data, 404 page, and compressed WebP assets are now
-      active.
-    </p>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a
-        href="/services"
-        class="rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
-      >
-        Explore Services
-      </a>
-      <a
-        href="/about"
-        class="rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-ink-heading transition hover:bg-slate-50"
-      >
-        See Our Products
-      </a>
-    </div>
-  </section>
+  <Hero />
+  <TrustStrip />
+  <FlagshipProducts />
+  <ServicesGrid />
+  <AozoomShowcase />
+  <Testimonials />
+  <NewsletterForm />
 </BaseLayout>

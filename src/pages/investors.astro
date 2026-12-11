@@ -1,0 +1,186 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import partnerIllustrationImg from '../assets/images/partner-illustration.webp';
+import investorIconImg from '../assets/images/investor-icon.png';
+
+const HIGHLIGHTS = [
+  {
+    title: 'Homegrown SaaS Ecosystem',
+    description:
+      'Built and scaling Servoji (structured doorstep protocol services) and BlissMeeting (fallback-first communication platform).',
+  },
+  {
+    title: 'Lean Operational Discipline',
+    description:
+      'A focused engineering and product team delivering high-value digital services alongside proprietary product IP.',
+  },
+  {
+    title: 'Verified Institutional Standing',
+    description: `Incorporated as ${SITE.legalNameFull} (CIN: ${SITE.cin}), Startup India recognized, and MSME registered.`,
+  },
+  {
+    title: 'Proven Enterprise Delivery',
+    description:
+      'Production client deployments such as the Aozoom Warranty Management Platform across web and mobile.',
+  },
+];
+---
+
+<BaseLayout
+  title="Investors & Strategic Partners | Blisstech Solutions"
+  description="Partner with Blisstech Solutions Pvt. Ltd. — Funding Open: 1st & Last Round for Strategic Partners Only. Reach out to investor-relations@blisstechsolutions.in."
+  breadcrumbs={[{ name: 'Investors', path: '/investors' }]}
+>
+  <!-- Partner With Us Hero -->
+  <section class="border-b border-slate-200 bg-gradient-to-b from-surface-slate to-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center rounded-full bg-orange-50 px-3.5 py-1 text-xs font-semibold tracking-wide text-brand-orange ring-1 ring-orange-200">
+            Strategic Partnerships &amp; Investment
+          </span>
+          <h1 class="mt-4 font-heading text-4xl font-bold tracking-tight text-ink-heading sm:text-5xl">
+            Partner With Us: Innovate. Grow. Lead.
+          </h1>
+          <p class="mt-5 text-base leading-relaxed text-ink-body sm:text-lg">
+            At Blisstech Solutions, we don&apos;t just build—we redefine possibilities. We seek
+            visionary partners eager to tackle complex challenges, push technological boundaries,
+            and achieve sustainable growth in the digital landscape.
+          </p>
+          <p class="mt-4 text-base leading-relaxed text-ink-body sm:text-lg">
+            We offer a compelling investment opportunity, blending lean operational efficiency with a
+            bold vision for scalable digital products. Our roadmap is clear, our team is agile, and
+            our commitment to high-value creation is unwavering. Join us in shaping the next wave
+            of digital innovation.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a
+              href={`mailto:${SITE.investorEmail}`}
+              class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
+            >
+              Email Investor Relations
+            </a>
+            <a
+              href="/contact"
+              class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-7 py-3.5 text-sm font-semibold text-ink-heading transition hover:bg-slate-50"
+            >
+              Talk To Our Team
+            </a>
+          </div>
+        </div>
+
+        <div class="flex justify-center lg:col-span-5">
+          <div class="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm">
+            <Image
+              src={partnerIllustrationImg}
+              alt="Strategic partnership and investment growth illustration"
+              width={480}
+              height={360}
+              loading="eager"
+              class="h-64 w-auto object-contain sm:h-72"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Investor Corner -->
+  <section id="investor" class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="overflow-hidden rounded-3xl border border-orange-200/80 bg-gradient-to-br from-surface-dark via-slate-900 to-slate-800 p-8 text-white shadow-xl sm:p-12">
+        <div class="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-center gap-4">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20">
+              <Image
+                src={investorIconImg}
+                alt="Investor Corner icon"
+                width={36}
+                height={36}
+                loading="lazy"
+                class="h-9 w-9 object-contain"
+              />
+            </div>
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-widest text-brand-teal">
+                Investor Corner
+              </span>
+              <h2 class="mt-1 font-heading text-2xl font-bold text-white sm:text-3xl">
+                1st &amp; Last Round – Strategic Partners Only
+              </h2>
+            </div>
+          </div>
+
+          <span class="inline-flex items-center rounded-full border border-orange-400/40 bg-orange-500/20 px-4 py-1.5 text-xs font-semibold text-orange-200">
+            Funding Open
+          </span>
+        </div>
+
+        <p class="mt-6 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          We&apos;ve built the product, team, and tech. Now we&apos;re inviting visionary strategic
+          partners to join the next phase of scale across our SaaS platforms and enterprise
+          technology services.
+        </p>
+
+        <div class="mt-8 grid gap-4 border-t border-slate-700/80 pt-8 sm:grid-cols-2">
+          <div class="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Direct Investor Desk
+            </p>
+            <a
+              href={`mailto:${SITE.investorEmail}`}
+              class="mt-2 inline-block break-all font-heading text-base font-semibold text-brand-orange transition hover:underline sm:text-lg"
+            >
+              {SITE.investorEmail}
+            </a>
+          </div>
+
+          <div class="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              General &amp; Partnership Inquiries
+            </p>
+            <a
+              href={`mailto:${SITE.email}`}
+              class="mt-2 inline-block break-all font-heading text-base font-semibold text-teal-300 transition hover:underline sm:text-lg"
+            >
+              {SITE.email}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Partner With Blisstech -->
+  <section class="bg-surface-slate py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="font-heading text-3xl font-bold tracking-tight text-ink-heading sm:text-4xl">
+          Why Partner With Blisstech
+        </h2>
+        <p class="mt-3 text-base text-ink-body">
+          A clear roadmap combining sustainable service revenue with scalable product IP.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2">
+        {
+          HIGHLIGHTS.map((item, idx) => (
+            <article class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
+              <span class="text-xs font-bold uppercase tracking-widest text-brand-teal">
+                0{idx + 1}
+              </span>
+              <h3 class="mt-2 font-heading text-xl font-bold text-ink-heading">{item.title}</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-ink-body sm:text-base">
+                {item.description}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

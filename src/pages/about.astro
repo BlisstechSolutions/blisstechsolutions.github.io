@@ -1,0 +1,364 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CORE_VALUES, FLAGSHIP_PRODUCTS } from '../data/core';
+import visionImg from '../assets/images/vision.webp';
+import coreValuesWheelImg from '../assets/images/core-values-wheel.webp';
+import startupIndiaImg from '../assets/images/startupindia.webp';
+import msmeDarkImg from '../assets/images/msme-dark.webp';
+import recognitionEmblemImg from '../assets/images/recognition-emblem.webp';
+import recognitionIllustrationImg from '../assets/images/recognition-illustration.webp';
+
+const leftValues = CORE_VALUES.slice(0, 3);
+const rightValues = CORE_VALUES.slice(3, 6);
+---
+
+<BaseLayout
+  title="About Us & Products (Servoji, BlissMeeting) | Blisstech Solutions"
+  description="Learn about Blisstech Solutions Pvt. Ltd., our vision, core values, Startup India & MSME recognitions, expanding specialist network, and flagship products Servoji and BlissMeeting."
+  breadcrumbs={[{ name: 'About', path: '/about' }]}
+>
+  <!-- Page Hero & Our Vision -->
+  <section id="vision" class="border-b border-slate-200 bg-gradient-to-b from-surface-slate to-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center rounded-full bg-orange-50 px-3.5 py-1 text-xs font-semibold tracking-wide text-brand-orange ring-1 ring-orange-200">
+            About Blisstech Solutions
+          </span>
+          <h1 class="mt-4 font-heading text-4xl font-bold tracking-tight text-ink-heading sm:text-5xl">
+            Our Vision &amp; Homegrown Products
+          </h1>
+
+          <div class="mt-6 space-y-4 text-base leading-relaxed text-ink-body sm:text-lg">
+            <p>
+              We&apos;re a small but sharp team focused on high-impact digital products and
+              reliable tech support for growing teams. From platform hosting to AI-assisted UI
+              design, we back founders, sellers, and early adopters.
+            </p>
+            <p>
+              We&apos;re building solutions that simplify everyday experiences both online and
+              offline. <strong class="font-semibold text-brand-orange">BlissMeeting</strong> is our
+              fallback-first communication platform built to keep conversations flowing effortlessly.
+              Whether you&apos;re on mobile or web, you can switch instantly without missing a beat.
+            </p>
+            <p>
+              At the same time, we&apos;re rolling out a car cleaning app,{' '}
+              <strong class="font-semibold text-brand-teal">Servoji</strong>, designed with your
+              convenience in mind. Available right within your residential community, it offers
+              trusted, on-demand car care at your doorstep so you can enjoy a spotless vehicle
+              without disrupting your day.
+            </p>
+          </div>
+
+          <blockquote class="mt-7 rounded-2xl border-l-4 border-brand-orange bg-orange-50/70 p-5 text-sm font-medium italic leading-relaxed text-ink-heading sm:text-base">
+            &ldquo;Our mission began with a simple idea: that powerful technology should be within
+            reach of every innovator. So we set out to strip away the complexity and deliver
+            solutions that spark progress.&rdquo;
+          </blockquote>
+        </div>
+
+        <div class="flex justify-center lg:col-span-5">
+          <div class="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm">
+            <Image
+              src={visionImg}
+              alt="Blisstech Solutions team collaboration and product vision"
+              width={520}
+              height={420}
+              loading="eager"
+              class="h-auto w-full max-w-md object-contain"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flagship Products Deep Dive -->
+  <section id="products" class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="inline-flex items-center rounded-full bg-teal-50 px-3.5 py-1 text-xs font-semibold tracking-wide text-brand-teal ring-1 ring-teal-200">
+          Product Deep Dive
+        </span>
+        <h2 class="mt-4 font-heading text-3xl font-bold tracking-tight text-ink-heading sm:text-4xl">
+          Flagship Platforms Built In-House
+        </h2>
+        <p class="mt-3 text-base text-ink-body sm:text-lg">
+          Two purpose-built platforms tackling communication resilience and structured doorstep
+          services.
+        </p>
+      </div>
+
+      <div class="mt-12 space-y-10">
+        {
+          FLAGSHIP_PRODUCTS.map((product, index) => {
+            const isTeal = product.accentColor === 'teal';
+            const reverseLayout = index % 2 === 1;
+            return (
+              <article
+                id={product.id}
+                class="grid items-center gap-8 rounded-3xl border border-slate-200/80 bg-surface-slate p-6 shadow-xs sm:p-10 lg:grid-cols-12"
+              >
+                <div class:list={['lg:col-span-6', reverseLayout && 'lg:order-2']}>
+                  <span
+                    class:list={[
+                      'inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold',
+                      isTeal ? 'bg-teal-100 text-teal-800' : 'bg-orange-100 text-orange-800',
+                    ]}
+                  >
+                    {product.badge}
+                  </span>
+                  <h3 class="mt-3 font-heading text-3xl font-bold text-ink-heading">
+                    {product.name}
+                  </h3>
+                  <p class="mt-4 text-base leading-relaxed text-ink-body">
+                    {product.shortDescription}
+                  </p>
+                  <p class="mt-3 text-base leading-relaxed text-ink-body">
+                    {product.longDescription}
+                  </p>
+
+                  <ul class="mt-5 space-y-2.5 text-sm text-ink-body">
+                    {product.highlights.map((point) => (
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class:list={[
+                            'mt-1.5 h-2 w-2 shrink-0 rounded-full',
+                            isTeal ? 'bg-brand-teal' : 'bg-brand-orange',
+                          ]}
+                          aria-hidden="true"
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div class="mt-7">
+                    <a
+                      href={product.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class:list={[
+                        'inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:opacity-95',
+                        isTeal
+                          ? 'bg-brand-teal'
+                          : 'bg-gradient-to-r from-brand-orange to-brand-red',
+                      ]}
+                    >
+                      Visit {product.name} <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div
+                  class:list={[
+                    'grid grid-cols-2 gap-4 rounded-2xl bg-white p-4 ring-1 ring-slate-200/70 lg:col-span-6',
+                    reverseLayout && 'lg:order-1',
+                  ]}
+                >
+                  {product.images.map((img) => (
+                    <div class="flex items-center justify-center overflow-hidden rounded-xl bg-slate-50 p-3">
+                      <Image
+                        src={img.src}
+                        alt={img.alt}
+                        width={280}
+                        height={500}
+                        loading="lazy"
+                        class="h-52 w-auto object-contain sm:h-64"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section id="values" class="bg-surface-slate py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="inline-flex items-center rounded-full bg-orange-50 px-3.5 py-1 text-xs font-semibold tracking-wide text-brand-orange ring-1 ring-orange-200">
+          What Guides Us
+        </span>
+        <h2 class="mt-4 font-heading text-3xl font-bold tracking-tight text-ink-heading sm:text-4xl">
+          Our Core Values
+        </h2>
+        <p class="mt-3 text-base text-ink-body">
+          Six principles that anchor how we engineer software, collaborate, and serve customers.
+        </p>
+      </div>
+
+      <div class="mt-12 grid items-center gap-8 lg:grid-cols-12">
+        <!-- Left 3 Values -->
+        <div class="space-y-5 lg:col-span-4">
+          {
+            leftValues.map((val) => (
+              <article class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+                <span class="inline-flex rounded-full bg-orange-50 px-3 py-1 text-xs font-bold tracking-wider text-brand-orange ring-1 ring-orange-200">
+                  {val.tag}
+                </span>
+                <p class="mt-3 text-sm leading-relaxed text-ink-body">{val.description}</p>
+              </article>
+            ))
+          }
+        </div>
+
+        <!-- Center Core Values Wheel -->
+        <div class="flex justify-center lg:col-span-4">
+          <div class="rounded-full bg-white p-4 shadow-sm ring-1 ring-slate-200/80">
+            <Image
+              src={coreValuesWheelImg}
+              alt="Blisstech Solutions Core Values wheel: Teamwork, Innovation, Goals, Honesty, Quality, Customers"
+              width={380}
+              height={380}
+              loading="lazy"
+              class="h-64 w-64 object-contain sm:h-80 sm:w-80"
+            />
+          </div>
+        </div>
+
+        <!-- Right 3 Values -->
+        <div class="space-y-5 lg:col-span-4">
+          {
+            rightValues.map((val) => (
+              <article class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+                <span class="inline-flex rounded-full bg-teal-50 px-3 py-1 text-xs font-bold tracking-wider text-brand-teal ring-1 ring-teal-200">
+                  {val.tag}
+                </span>
+                <p class="mt-3 text-sm leading-relaxed text-ink-body">{val.description}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recognition -->
+  <section id="recognition" class="relative overflow-hidden bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-slate-200/80 bg-gradient-to-br from-orange-50/60 via-white to-teal-50/50 p-6 shadow-xs sm:p-10 lg:p-12">
+        <div class="grid items-center gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <div class="flex items-center gap-3">
+              <Image
+                src={recognitionEmblemImg}
+                alt=""
+                aria-hidden="true"
+                width={44}
+                height={44}
+                loading="lazy"
+                class="h-10 w-10 object-contain"
+              />
+              <div>
+                <h2 class="font-heading text-3xl font-bold tracking-tight text-ink-heading sm:text-4xl">
+                  Our Recognition
+                </h2>
+                <p class="text-sm font-medium text-brand-orange sm:text-base">
+                  Celebrating Excellence, Driven By Values.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center gap-5">
+              <a
+                href="https://www.startupindia.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Startup India"
+                class="rounded-xl border border-slate-200 bg-white px-5 py-3 shadow-xs transition hover:border-brand-orange/40"
+              >
+                <Image
+                  src={startupIndiaImg}
+                  alt="Startup India"
+                  width={150}
+                  height={44}
+                  loading="lazy"
+                  class="h-9 w-auto object-contain"
+                />
+              </a>
+              <a
+                href="https://msme.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="MSME India"
+                class="rounded-xl border border-slate-200 bg-white px-5 py-3 shadow-xs transition hover:border-brand-teal/40"
+              >
+                <Image
+                  src={msmeDarkImg}
+                  alt="MSME India"
+                  width={100}
+                  height={44}
+                  loading="lazy"
+                  class="h-9 w-auto object-contain"
+                />
+              </a>
+            </div>
+
+            <p class="mt-6 text-base leading-relaxed text-ink-body">
+              At Blisstech Solutions, we proudly recognize the values that define our identity and
+              drive our growth—customer-first service, impactful innovation, teamwork, integrity,
+              excellence, continuous learning, and complete ownership. Guided by these principles,
+              we consistently strive to deliver meaningful solutions and exceptional experiences. As
+              a registered <strong class="font-semibold text-ink-heading">MSME</strong> and a{' '}
+              <strong class="font-semibold text-ink-heading">Startup India</strong> recognized
+              company, we are committed to contributing to India&apos;s digital and entrepreneurial
+              ecosystem while upholding the highest standards of quality and trust.
+            </p>
+          </div>
+
+          <div class="flex justify-center lg:col-span-5">
+            <Image
+              src={recognitionIllustrationImg}
+              alt="Startup India and MSME recognition celebration illustration"
+              width={420}
+              height={320}
+              loading="lazy"
+              class="h-60 w-auto object-contain sm:h-72"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Expanding Network -->
+  <section id="network" class="bg-surface-dark py-16 text-white sm:py-20">
+    <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+      <span class="inline-flex items-center rounded-full border border-teal-400/30 bg-teal-500/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-teal-300">
+        Specialists &amp; Collaborators
+      </span>
+      <h2 class="mt-4 font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        Our Expanding Network
+      </h2>
+      <p class="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
+        We engage with a dynamic network of skilled experts and passionate contributors who bring
+        their unique talents to our projects when and where they&apos;re needed most. Whether
+        it&apos;s developers, designers, strategists, or subject-matter specialists, we collaborate
+        with individuals who share our values and commitment to quality. This flexible,
+        people-first approach allows us to stay agile, scale effectively, and deliver thoughtful,
+        high-impact solutions—every time.
+      </p>
+
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a
+          href="/careers"
+          class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-7 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
+        >
+          Explore Careers
+        </a>
+        <a
+          href="/contact"
+          class="inline-flex items-center justify-center rounded-full border border-slate-600 bg-white/5 px-7 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+        >
+          Collaborate With Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
