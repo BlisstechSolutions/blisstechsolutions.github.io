@@ -84,14 +84,12 @@ import { FLAGSHIP_PRODUCTS } from '../../data/core';
 
               <div class="mt-8 grid grid-cols-2 gap-4 rounded-xl bg-white p-4 ring-1 ring-slate-200/70">
                 {product.images.map((img) => (
-                  <div class="flex items-center justify-center overflow-hidden rounded-lg bg-slate-50 p-2">
+                  <div class="flex h-52 items-center justify-center overflow-hidden rounded-lg bg-slate-50 p-3 sm:h-60">
                     <Image
                       src={img.src}
                       alt={img.alt}
-                      width={260}
-                      height={460}
                       loading="lazy"
-                      class="h-44 w-auto object-contain sm:h-52"
+                      class="h-full w-full object-contain"
                     />
                   </div>
                 ))}

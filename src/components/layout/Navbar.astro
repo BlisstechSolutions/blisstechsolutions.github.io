@@ -23,19 +23,14 @@ function isActive(href: string): boolean {
       <Image
         src={logoImg}
         alt="Blisstech Solutions Logo"
-        width={48}
-        height={48}
-        class="h-10 w-10 rounded-lg object-contain sm:h-11 sm:w-11"
+        width={96}
+        height={68}
+        class="h-9 w-auto object-contain sm:h-11"
         loading="eager"
       />
-      <div class="leading-tight">
-        <span class="block font-heading text-base font-bold tracking-tight text-ink-heading sm:text-lg">
-          {SITE.name}
-        </span>
-        <span class="hidden text-[11px] font-medium text-ink-body sm:block">
-          Pvt. Ltd.
-        </span>
-      </div>
+      <span class="font-heading text-base font-bold tracking-tight text-ink-heading sm:text-lg">
+        {SITE.name}
+      </span>
     </a>
 
     <!-- Desktop Navigation -->
