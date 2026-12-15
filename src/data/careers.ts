@@ -102,7 +102,7 @@ export const JOB_LISTINGS: JobListing[] = [
       'Identify and qualify new B2B leads for web, mobile, UI/UX, and managed infrastructure services.',
       'Build and nurture long-term relationships with startup founders, SMB leaders, and strategic partners.',
       'Coordinate discovery calls with our engineering and design leads to scope client proposals.',
-      'Support go-to-market outreach for homegrown SaaS platforms including Servoji and BlissMeeting.',
+      'Support go-to-market outreach for homegrown SaaS platforms including BlissMeeting and Blisstech Lab initiatives.',
     ],
     requirements: [
       '1–2 years of experience in B2B sales, business development, or client partnerships in IT/SaaS.',

@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OrbitHero from '../components/orbit/OrbitHero.astro';
+import OrbitSolutionsOverview from '../components/orbit/OrbitSolutionsOverview.astro';
+import OrbitSolutionGroups from '../components/orbit/OrbitSolutionGroups.astro';
+import OrbitJourney from '../components/orbit/OrbitJourney.astro';
+import OrbitApps from '../components/orbit/OrbitApps.astro';
+import OrbitIntegrations from '../components/orbit/OrbitIntegrations.astro';
+import OrbitCta from '../components/orbit/OrbitCta.astro';
+import { SITE } from '../data/site';
+
+const orbitSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'ORBIT — Connected Business Ecosystem',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web, Android, iOS',
+  url: `${SITE.url}/orbit`,
+  description:
+    'ORBIT is a connected business ecosystem by Blisstech Solutions uniting ORBIT Go, ORBIT Move, ORBIT Trade, and ORBIT Care across services, logistics, distribution, and after-sales.',
+  provider: {
+    '@type': 'Organization',
+    name: SITE.legalName,
+    url: SITE.url,
+  },
+  featureList: [
+    'ORBIT Go — Service bookings and field operations',
+    'ORBIT Move — Shipments, hubs and delivery',
+    'ORBIT Trade — Distributors, dealers and orders',
+    'ORBIT Care — Warranty and after-sales',
+    'Role applications: MyOrbit, ORBIT Go, ORBIT Biz, ORBIT Admin',
+    'Integrations for Accounting, ERP / Operations, Website / POS, and Payments & Alerts',
+  ],
+});
+---
+
+<BaseLayout
+  title="ORBIT — Connected Business Ecosystem | Blisstech Solutions"
+  description="ORBIT by Blisstech Solutions is a connected business ecosystem uniting ORBIT Go, Move, Trade, and Care for services, logistics, distribution, and after-sales."
+  canonicalPath="/orbit"
+  breadcrumbs={[{ name: 'ORBIT', path: '/orbit' }]}
+>
+  <OrbitHero />
+  <OrbitSolutionsOverview />
+  <OrbitSolutionGroups />
+  <OrbitJourney />
+  <OrbitApps />
+  <OrbitIntegrations />
+  <OrbitCta />
+
+  <script type="application/ld+json" set:html={orbitSchema} />
+</BaseLayout>

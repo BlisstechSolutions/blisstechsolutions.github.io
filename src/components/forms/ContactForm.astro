@@ -350,6 +350,28 @@ import { SITE } from '../../data/site';
 
   syncCountryStateUI();
 
+  // Prefill inquiry message when navigated from ORBIT CTAs
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('interest') === 'orbit' && messageInput && !messageInput.value.trim()) {
+    const solutionNames = {
+      go: 'ORBIT Go (Service bookings & field operations)',
+      move: 'ORBIT Move (Shipments, hubs & delivery)',
+      trade: 'ORBIT Trade (Distributors, dealers & orders)',
+      care: 'ORBIT Care (Warranty & after-sales)',
+    };
+    const solutionKey = params.get('solution') || '';
+    const topic = params.get('topic') || '';
+    if (solutionKey && solutionNames[solutionKey]) {
+      messageInput.value = `Hello Blisstech team, I would like to schedule a demo for ${solutionNames[solutionKey]}.`;
+    } else if (topic === 'integrations') {
+      messageInput.value =
+        'Hello Blisstech team, I would like to discuss ORBIT integrations with our existing systems.';
+    } else {
+      messageInput.value =
+        'Hello Blisstech team, I would like to explore ORBIT — Connected Business Ecosystem for our operations.';
+    }
+  }
+
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!form || !submitBtn) return;

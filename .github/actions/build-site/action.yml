@@ -34,6 +34,8 @@ runs:
           "dist/favicon.png"
           "dist/og-image.png"
           "dist/about/index.html"
+          "dist/orbit/index.html"
+          "dist/lab/index.html"
           "dist/services/index.html"
           "dist/investors/index.html"
           "dist/careers/index.html"

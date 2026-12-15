@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import logoImg from '../../assets/images/logo.png';
 import msmeLightImg from '../../assets/images/msme-light.webp';
 import startupIndiaImg from '../../assets/images/startupindia.webp';
-import { FOOTER_SERVICES, NAV_LINKS, SITE } from '../../data/site';
+import { FOOTER_ORBIT_LINKS, FOOTER_SERVICES, NAV_LINKS, SITE } from '../../data/site';
 ---
 
 <footer class="bg-surface-dark text-slate-300">
@@ -61,7 +61,7 @@ import { FOOTER_SERVICES, NAV_LINKS, SITE } from '../../data/site';
     <!-- Main Footer Grid -->
     <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
       <!-- Brand Summary & Socials -->
-      <div class="lg:col-span-4">
+      <div class="lg:col-span-3">
         <p class="text-sm leading-relaxed text-slate-300">
           Transforming businesses through innovative technology solutions. We deliver software
           development, digital transformation, reliable infrastructure, and homegrown SaaS
@@ -128,8 +128,26 @@ import { FOOTER_SERVICES, NAV_LINKS, SITE } from '../../data/site';
         </ul>
       </div>
 
+      <!-- ORBIT Ecosystem Links -->
+      <div class="lg:col-span-2">
+        <h3 class="font-heading text-sm font-semibold uppercase tracking-wider text-white">
+          ORBIT
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {
+            FOOTER_ORBIT_LINKS.map((item) => (
+              <li>
+                <a href={item.href} class="text-slate-300 transition hover:text-brand-teal">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
       <!-- Services Links -->
-      <div class="lg:col-span-3">
+      <div class="lg:col-span-2">
         <h3 class="font-heading text-sm font-semibold uppercase tracking-wider text-white">
           Services
         </h3>

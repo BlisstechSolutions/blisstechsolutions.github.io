@@ -1,0 +1,122 @@
+---
+import { Image } from 'astro:assets';
+import {
+  ORBIT_ACCENT_STYLES,
+  ORBIT_APPS,
+  ORBIT_OVERVIEW,
+  ORBIT_SOLUTIONS,
+} from '../../data/orbit';
+---
+
+<section id="orbit-ecosystem" aria-labelledby="home-orbit-heading" class="bg-white py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="overflow-hidden rounded-3xl border border-slate-200/80 bg-surface-slate p-6 shadow-sm sm:p-10 lg:p-12">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <!-- Left Positioning & CTAs -->
+        <div class="lg:col-span-5">
+          <span class="inline-flex items-center gap-2 rounded-full bg-teal-50 px-3.5 py-1 text-xs font-semibold tracking-wide text-brand-teal ring-1 ring-teal-200">
+            <span class="h-2 w-2 rounded-full bg-brand-teal" aria-hidden="true"></span>
+            Connected Business Ecosystem
+          </span>
+
+          <h2
+            id="home-orbit-heading"
+            class="mt-4 font-heading text-3xl font-bold tracking-tight text-ink-heading sm:text-4xl"
+          >
+            ORBIT — {ORBIT_OVERVIEW.platformHeading}
+          </h2>
+
+          <p class="mt-4 text-base leading-relaxed text-ink-body sm:text-lg">
+            {ORBIT_OVERVIEW.subtitle} Start with one business need—and expand across ORBIT Go, Move,
+            Trade, and Care as your operations grow.
+          </p>
+
+          <!-- End-to-End Flow Pill -->
+          <div class="mt-6 rounded-2xl bg-[#0F233F] px-4 py-3 text-center text-[11px] font-bold tracking-wider text-slate-100 sm:text-xs">
+            CUSTOMER → BUSINESS → OPERATIONS → DELIVERY → AFTER-SALES
+          </div>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href="/orbit"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+            >
+              Explore ORBIT Ecosystem <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/contact?interest=orbit"
+              class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-ink-heading transition hover:border-brand-teal hover:text-brand-teal"
+            >
+              Request Demo
+            </a>
+          </div>
+        </div>
+
+        <!-- Right 2x2 Solution Preview + Apps Strip -->
+        <div class="lg:col-span-7">
+          <div class="grid gap-4 sm:grid-cols-2">
+            {
+              ORBIT_SOLUTIONS.map((solution) => {
+                const styles = ORBIT_ACCENT_STYLES[solution.accent];
+                return (
+                  <a
+                    href={`/orbit#${solution.id}`}
+                    class="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs transition duration-300 hover:-translate-y-0.5 hover:shadow-md"
+                  >
+                    <span class:list={['absolute inset-y-0 left-0 w-1.5', styles.bar]} aria-hidden="true" />
+                    <div class="flex items-center gap-3 pl-2">
+                      <div class="h-14 w-20 shrink-0 overflow-hidden rounded-lg bg-slate-50 p-1 ring-1 ring-slate-200/70">
+                        <Image
+                          src={solution.image}
+                          alt={solution.imageAlt}
+                          width={160}
+                          height={100}
+                          loading="lazy"
+                          class="h-full w-full object-contain"
+                        />
+                      </div>
+                      <div class="min-w-0">
+                        <h3 class="font-heading text-lg font-bold text-ink-heading transition group-hover:text-brand-teal">
+                          {solution.name}
+                        </h3>
+                        <p class="mt-0.5 text-xs leading-snug text-ink-body sm:text-sm">
+                          {solution.shortTagline}
+                        </p>
+                      </div>
+                    </div>
+                  </a>
+                );
+              })
+            }
+          </div>
+
+          <!-- 4 Role Apps Strip -->
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-3.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Role Apps:
+            </span>
+            <div class="flex flex-wrap gap-2">
+              {
+                ORBIT_APPS.map((app) => {
+                  const styles = ORBIT_ACCENT_STYLES[app.accent];
+                  return (
+                    <a
+                      href="/orbit#applications"
+                      class:list={[
+                        'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition hover:opacity-85',
+                        styles.badge,
+                      ]}
+                    >
+                      <span class:list={['h-1.5 w-1.5 rounded-full', styles.dot]} aria-hidden="true" />
+                      {app.name}
+                    </a>
+                  );
+                })
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,7 +1,7 @@
 import type { ImageMetadata } from 'astro';
 
 import feedBlissmeetingImg from '../assets/images/feed-blissmeeting.webp';
-import feedServojiImg from '../assets/images/feed-servoji.webp';
+import feedHeroImg from '../assets/images/feed-hero-illustration.webp';
 import authorShaliniImg from '../assets/images/author-shalini.webp';
 import authorSuyogyaImg from '../assets/images/author-suyogya.webp';
 
@@ -88,45 +88,45 @@ export const FEED_ARTICLES: FeedArticle[] = [
     },
   },
   {
-    slug: 'servoji-smart-car-care-at-your-doorstep',
-    title: 'Servoji — Smart Car Care at Your Doorstep',
+    slug: 'introducing-blisstech-lab-r-and-d-sandbox',
+    title: 'Introducing Blisstech Lab — Where Products Are Tested Before They Scale',
     excerpt:
-      'Servoji makes car cleaning effortless. Book a wash, track your cleaner in real time, and enjoy spotless shine every day — right at your society gate. Fast, reliable, and hassle-free car care designed for modern living.',
-    category: 'Product Updates',
-    badge: 'PRODUCT',
+      'Blisstech Lab is our dedicated R&D and prototyping hub where ideas like BlissMeeting are incubated, stress-tested under real-world constraints, and refined into scalable software.',
+    category: 'Company News',
+    badge: 'LAB',
     author: {
       name: 'Suyogya Bansal',
       role: 'CSO',
       avatar: authorSuyogyaImg,
     },
-    publishedAt: 'Nov 03, 2025',
-    publishedIso: '2025-11-03',
-    readTime: '5 min read',
-    coverImage: feedServojiImg,
-    coverAlt: 'Servoji smart doorstep car care platform banner',
-    tags: ['AI', 'Product Launch', 'Innovation'],
+    publishedAt: 'Dec 15, 2026',
+    publishedIso: '2026-12-15',
+    readTime: '4 min read',
+    coverImage: feedHeroImg,
+    coverAlt: 'Blisstech Lab research, prototyping, and product incubation illustration',
+    tags: ['Blisstech Lab', 'R&D', 'BlissMeeting'],
     highlights: [
-      'Structured, time-bound cleaning protocols designed for residential communities.',
-      'Real-time service tracking and predictable doorstep convenience at your society gate.',
-      'Consistent quality standards verified across every scheduled car wash.',
+      'Dedicated sandbox for AI-assisted UX tooling, resilient communication layers, and lean MVP blueprints.',
+      'Home to the early-stage engineering that produced BlissMeeting, our fallback-first video platform.',
+      'Open to early adopters and founders looking to co-build and validate prototypes fast.',
     ],
     sections: [
       {
-        heading: 'Bringing Protocol Discipline to Doorstep Services',
-        body: 'Traditional neighborhood car cleaning relies on informal routines with inconsistent results. Servoji replaces guesswork with a smart protocol system so trained service partners follow structured, time-bound checklists for every vehicle.',
+        heading: 'Bridging Client Engineering and Homegrown SaaS',
+        body: 'Across web, mobile, and infrastructure engagements, our team repeatedly encounters the same bottlenecks—unreliable networks, slow prototype validation, and repetitive launch boilerplate. Blisstech Lab turns those recurring engineering lessons into focused experiments.',
       },
       {
-        heading: 'Effortless Experience for Residential Communities',
-        body: 'Residents can schedule services, track progress in real time, and rely on punctual daily care without leaving their residential society. Every step is designed to save time while delivering dependable quality.',
+        heading: 'From Lab Prototype to BlissMeeting',
+        body: 'BlissMeeting began inside our R&D track as a fallback-first communication experiment designed to keep meetings alive across device switches and unstable connections. Today it operates as our flagship collaboration platform—and serves as the blueprint for how future Lab initiatives graduate.',
       },
       {
-        heading: 'Scaling Across Modern Living Spaces',
-        body: 'Starting with car cleaning, Servoji establishes a repeatable technology foundation for hyperlocal doorstep services—combining mobile convenience for residents with operational clarity for service partners.',
+        heading: 'Explore Active Experiments & Interactive Tools',
+        body: 'Visitors can now explore active R&D tracks, inspect our tech readiness estimator, and request early access to upcoming prototypes directly inside Blisstech Lab.',
       },
     ],
     externalUrl: {
-      label: 'Visit Servoji',
-      href: 'https://servoji.com/',
+      label: 'Explore Blisstech Lab',
+      href: '/lab',
     },
   },
 ];

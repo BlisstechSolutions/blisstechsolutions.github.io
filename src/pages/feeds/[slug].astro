@@ -150,16 +150,19 @@ const articleSchema = {
 
         <div class="flex flex-wrap gap-3">
           {
-            article.externalUrl && (
-              <a
-                href={article.externalUrl.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-6 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:opacity-95"
-              >
-                {article.externalUrl.label}
-              </a>
-            )
+            article.externalUrl && (() => {
+              const isExternal = article.externalUrl.href.startsWith('http');
+              return (
+                <a
+                  href={article.externalUrl.href}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                  class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-6 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:opacity-95"
+                >
+                  {article.externalUrl.label}
+                </a>
+              );
+            })()
           }
           <a
             href="/contact"

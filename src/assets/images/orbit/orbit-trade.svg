@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="24" fill="#FFFBEB"/>
+  <rect x="36" y="34" width="568" height="332" rx="20" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2"/>
+  <rect x="36" y="34" width="10" height="332" rx="5" fill="#D97706"/>
+
+  <!-- Header -->
+  <rect x="70" y="60" width="184" height="28" rx="14" fill="#FEF3C7"/>
+  <text x="162" y="79" text-anchor="middle" fill="#B45309" font-family="system-ui, sans-serif" font-size="12" font-weight="700">ORBIT Trade • Channel</text>
+  <rect x="434" y="60" width="142" height="28" rx="14" fill="#0F233F"/>
+  <text x="505" y="79" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Dealers &amp; Orders</text>
+
+  <!-- Product Catalogue Grid -->
+  <rect x="70" y="112" width="308" height="224" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="90" y="140" fill="#0F172A" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Dealer Product Catalogue</text>
+
+  <rect x="90" y="158" width="128" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="104" y="172" width="44" height="26" rx="6" fill="#FEF3C7"/>
+  <rect x="104" y="206" width="96" height="8" rx="4" fill="#0F172A"/>
+  <rect x="104" y="218" width="64" height="6" rx="3" fill="#94A3B8"/>
+
+  <rect x="230" y="158" width="128" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="244" y="172" width="44" height="26" rx="6" fill="#FFEDD5"/>
+  <rect x="244" y="206" width="96" height="8" rx="4" fill="#0F172A"/>
+  <rect x="244" y="218" width="72" height="6" rx="3" fill="#94A3B8"/>
+
+  <rect x="90" y="244" width="128" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="104" y="258" width="44" height="26" rx="6" fill="#DBEAFE"/>
+  <rect x="104" y="292" width="92" height="8" rx="4" fill="#0F172A"/>
+  <rect x="104" y="304" width="58" height="6" rx="3" fill="#94A3B8"/>
+
+  <rect x="230" y="244" width="128" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="244" y="258" width="44" height="26" rx="6" fill="#DCFCE7"/>
+  <rect x="244" y="292" width="96" height="8" rx="4" fill="#0F172A"/>
+  <rect x="244" y="304" width="70" height="6" rx="3" fill="#94A3B8"/>
+
+  <!-- Order & Returns panel -->
+  <rect x="396" y="112" width="180" height="224" rx="18" fill="#0F233F"/>
+  <text x="420" y="146" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="12" font-weight="700">ORBIT Biz Sync</text>
+  <rect x="420" y="166" width="132" height="44" rx="10" fill="#1E3A5F"/>
+  <text x="434" y="185" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Dealer Orders</text>
+  <text x="434" y="200" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="10">Catalogue &amp; stock</text>
+
+  <rect x="420" y="222" width="132" height="44" rx="10" fill="#1E3A5F"/>
+  <text x="434" y="241" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Returns Flow</text>
+  <text x="434" y="256" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="10">Channel visibility</text>
+
+  <rect x="420" y="284" width="132" height="30" rx="15" fill="#D97706"/>
+  <text x="486" y="303" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Place Order</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="24" fill="#F0FDFA"/>
+  <rect x="36" y="34" width="568" height="332" rx="20" fill="#FFFFFF" stroke="#CCFBF1" stroke-width="2"/>
+  <rect x="36" y="34" width="10" height="332" rx="5" fill="#0AAC9D"/>
+
+  <!-- Top bar -->
+  <rect x="70" y="60" width="160" height="28" rx="14" fill="#CCFBF1"/>
+  <text x="150" y="79" text-anchor="middle" fill="#0F766E" font-family="system-ui, sans-serif" font-size="12" font-weight="700">ORBIT Go • Field Ops</text>
+  <rect x="440" y="60" width="136" height="28" rx="14" fill="#0F233F"/>
+  <text x="508" y="79" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Bookings &amp; Teams</text>
+
+  <!-- Left schedule board -->
+  <rect x="70" y="112" width="290" height="224" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="90" y="140" fill="#0F172A" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Job Allocation Queue</text>
+
+  <rect x="90" y="158" width="250" height="48" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <circle cx="112" cy="182" r="8" fill="#0AAC9D"/>
+  <rect x="130" y="172" width="110" height="8" rx="4" fill="#0F172A"/>
+  <rect x="130" y="186" width="78" height="6" rx="3" fill="#94A3B8"/>
+  <rect x="272" y="172" width="54" height="20" rx="10" fill="#CCFBF1"/>
+  <text x="299" y="186" text-anchor="middle" fill="#0F766E" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Assigned</text>
+
+  <rect x="90" y="218" width="250" height="48" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <circle cx="112" cy="242" r="8" fill="#0AAC9D" fill-opacity="0.55"/>
+  <rect x="130" y="232" width="124" height="8" rx="4" fill="#0F172A"/>
+  <rect x="130" y="246" width="90" height="6" rx="3" fill="#94A3B8"/>
+  <rect x="272" y="232" width="54" height="20" rx="10" fill="#E0F2FE"/>
+  <text x="299" y="246" text-anchor="middle" fill="#0369A1" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Scheduled</text>
+
+  <rect x="90" y="278" width="250" height="42" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <circle cx="112" cy="299" r="8" fill="#16A34A"/>
+  <rect x="130" y="290" width="98" height="8" rx="4" fill="#0F172A"/>
+  <rect x="272" y="289" width="54" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="299" y="303" text-anchor="middle" fill="#15803D" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Complete</text>
+
+  <!-- Right mobile card -->
+  <rect x="384" y="112" width="192" height="224" rx="20" fill="#0F233F"/>
+  <rect x="404" y="136" width="152" height="24" rx="8" fill="#1E3A5F"/>
+  <text x="480" y="152" text-anchor="middle" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Field Technician App</text>
+  <circle cx="480" cy="204" r="30" fill="#0AAC9D" fill-opacity="0.2" stroke="#0AAC9D" stroke-width="2"/>
+  <path d="M468 204 L476 212 L493 195" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="480" y="256" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Accept • Schedule</text>
+  <text x="480" y="276" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Service teams on site</text>
+  <rect x="416" y="294" width="128" height="26" rx="13" fill="#0AAC9D"/>
+  <text x="480" y="311" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Complete Job</text>
+</svg>
