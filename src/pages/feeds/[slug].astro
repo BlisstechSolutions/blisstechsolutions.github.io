@@ -94,14 +94,15 @@ const articleSchema = {
       </header>
 
       <!-- Cover Visual -->
-      <div class="mt-8 overflow-hidden rounded-3xl border border-slate-200/80 bg-surface-slate shadow-sm">
+      <div class="mt-8 aspect-[16/9] overflow-hidden rounded-3xl border border-slate-200/80 bg-surface-slate shadow-sm">
         <Image
           src={article.coverImage}
           alt={article.coverAlt}
-          width={960}
-          height={540}
+          width={1280}
+          height={720}
+          quality={90}
           loading="eager"
-          class="h-auto w-full object-cover"
+          class="h-full w-full object-cover"
         />
       </div>
 
