@@ -166,8 +166,9 @@ function getCategoryCount(category: (typeof FEED_CATEGORIES)[number]): number {
                   <Image
                     src={article.coverImage}
                     alt={article.coverAlt}
-                    width={640}
-                    height={360}
+                    width={1280}
+                    height={720}
+                    quality={90}
                     loading="lazy"
                     class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
                   />

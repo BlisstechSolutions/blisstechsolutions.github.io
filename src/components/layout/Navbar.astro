@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logoImg from '../../assets/images/logo.png';
+import logoImg from '../../assets/images/logo-navbar.png';
 import { NAV_LINKS, SITE } from '../../data/site';
 
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
@@ -25,7 +25,7 @@ function isActive(href: string): boolean {
         alt="Blisstech Solutions Logo"
         width={96}
         height={68}
-        class="h-9 w-auto object-contain sm:h-11"
+        class="h-9 w-auto object-contain sm:h-15"
         loading="eager"
       />
       <span class="font-heading text-base font-bold tracking-tight text-ink-heading sm:text-lg">
