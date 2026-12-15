@@ -15,8 +15,6 @@ import foundationSecurityIcon from '../assets/images/foundation-icon-security.pn
 import growthAiIcon from '../assets/images/growth-icon-ai.png';
 import growthEcommerceIcon from '../assets/images/growth-icon-ecommerce.png';
 
-import servoji1Img from '../assets/images/servoji-1.webp';
-import servoji2Img from '../assets/images/servoji-2.webp';
 import blissmeeting1Img from '../assets/images/blissmeeting-1.webp';
 import blissmeeting2Img from '../assets/images/blissmeeting-2.webp';
 
@@ -216,26 +214,6 @@ export const MAINTENANCE_POINTS = [
 ];
 
 export const FLAGSHIP_PRODUCTS: FlagshipProduct[] = [
-  {
-    id: 'servoji',
-    name: 'Servoji',
-    badge: 'Smart Protocol Platform',
-    url: 'https://servoji.com/',
-    shortDescription:
-      'Servoji is a smart protocol system starting with car cleaning, enabling service partners to follow structured, time-bound processes and ensure consistent quality.',
-    longDescription:
-      'Designed with everyday convenience in mind, Servoji operates right within residential communities to deliver trusted, on-demand car care at your doorstep—pairing structured field checklists with transparent service tracking.',
-    highlights: [
-      'Structured, time-bound partner service protocols',
-      'Built for residential communities & doorstep car care',
-      'Consistent quality verification for every job',
-    ],
-    accentColor: 'teal',
-    images: [
-      { src: servoji1Img, alt: 'Servoji mobile app screen showing doorstep car care booking' },
-      { src: servoji2Img, alt: 'Servoji service partner checklist and protocol tracking screen' },
-    ],
-  },
   {
     id: 'blissmeeting',
     name: 'BlissMeeting',

@@ -14,8 +14,8 @@ const rightValues = CORE_VALUES.slice(3, 6);
 ---
 
 <BaseLayout
-  title="About Us & Products (Servoji, BlissMeeting) | Blisstech Solutions"
-  description="Learn about Blisstech Solutions Pvt. Ltd., our vision, core values, Startup India & MSME recognitions, expanding specialist network, and flagship products Servoji and BlissMeeting."
+  title="About Us & BlissMeeting | Blisstech Solutions"
+  description="Learn about Blisstech Solutions Pvt. Ltd., our vision, core values, Startup India & MSME recognitions, Blisstech Lab R&D, and flagship platform BlissMeeting."
   breadcrumbs={[{ name: 'About', path: '/about' }]}
 >
   <!-- Page Hero & Our Vision -->
@@ -39,15 +39,12 @@ const rightValues = CORE_VALUES.slice(3, 6);
             <p>
               We&apos;re building solutions that simplify everyday experiences both online and
               offline. <strong class="font-semibold text-brand-orange">BlissMeeting</strong> is our
-              fallback-first communication platform built to keep conversations flowing effortlessly.
-              Whether you&apos;re on mobile or web, you can switch instantly without missing a beat.
-            </p>
-            <p>
-              At the same time, we&apos;re rolling out a car cleaning app,{' '}
-              <strong class="font-semibold text-brand-teal">Servoji</strong>, designed with your
-              convenience in mind. Available right within your residential community, it offers
-              trusted, on-demand car care at your doorstep so you can enjoy a spotless vehicle
-              without disrupting your day.
+              fallback-first communication platform—incubated inside{' '}
+              <a href="/lab" class="font-semibold text-brand-teal underline-offset-4 hover:underline">
+                Blisstech Lab
+              </a>{' '}
+              to keep conversations flowing effortlessly. Whether you&apos;re on mobile or web, you
+              can switch instantly without missing a beat.
             </p>
           </div>
 
@@ -82,15 +79,41 @@ const rightValues = CORE_VALUES.slice(3, 6);
           Product Deep Dive
         </span>
         <h2 class="mt-4 font-heading text-3xl font-bold tracking-tight text-ink-heading sm:text-4xl">
-          Flagship Platforms Built In-House
+          Flagship Platform Built In-House
         </h2>
         <p class="mt-3 text-base text-ink-body sm:text-lg">
-          Two purpose-built platforms tackling communication resilience and structured doorstep
-          services.
+          Purpose-built inside{' '}
+          <a href="/lab" class="font-semibold text-brand-teal hover:underline">Blisstech Lab</a>{' '}
+          to solve communication resilience for modern teams.
         </p>
       </div>
 
       <div class="mt-12 space-y-10">
+        <article
+          id="orbit"
+          class="flex flex-col justify-between gap-6 rounded-3xl border border-teal-200/80 bg-[#0F233F] p-6 text-white shadow-sm sm:p-10 lg:flex-row lg:items-center"
+        >
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center rounded-full bg-teal-500/20 px-3 py-1 text-xs font-semibold text-teal-300 ring-1 ring-teal-400/30">
+              Connected Business Ecosystem
+            </span>
+            <h3 class="mt-3 font-heading text-3xl font-bold text-white">ORBIT</h3>
+            <p class="mt-3 text-base leading-relaxed text-slate-300">
+              Four solutions. One connected platform—uniting ORBIT Go (service bookings &amp; field
+              operations), ORBIT Move (shipments, hubs &amp; delivery), ORBIT Trade (distributors,
+              dealers &amp; orders), and ORBIT Care (warranty &amp; after-sales).
+            </p>
+          </div>
+          <div class="flex shrink-0 flex-wrap gap-3">
+            <a
+              href="/orbit"
+              class="inline-flex items-center gap-2 rounded-full bg-brand-teal px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:opacity-95"
+            >
+              Explore ORBIT <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
         {
           FLAGSHIP_PRODUCTS.map((product, index) => {
             const isTeal = product.accentColor === 'teal';

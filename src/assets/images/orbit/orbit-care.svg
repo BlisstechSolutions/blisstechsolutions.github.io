@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="24" fill="#F0FDF4"/>
+  <rect x="36" y="34" width="568" height="332" rx="20" fill="#FFFFFF" stroke="#BBF7D0" stroke-width="2"/>
+  <rect x="36" y="34" width="10" height="332" rx="5" fill="#16A34A"/>
+
+  <!-- Header -->
+  <rect x="70" y="60" width="184" height="28" rx="14" fill="#DCFCE7"/>
+  <text x="162" y="79" text-anchor="middle" fill="#15803D" font-family="system-ui, sans-serif" font-size="12" font-weight="700">ORBIT Care • After-Sales</text>
+  <rect x="430" y="60" width="146" height="28" rx="14" fill="#0F233F"/>
+  <text x="503" y="79" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Warranty &amp; Claims</text>
+
+  <!-- Left Warranty Card -->
+  <rect x="70" y="112" width="246" height="224" rx="18" fill="#0F233F"/>
+  <circle cx="193" cy="176" r="32" fill="#16A34A" fill-opacity="0.2" stroke="#22C55E" stroke-width="2"/>
+  <path d="M193 158 L210 165 V178 C210 189 202 196 193 200 C184 196 176 189 176 178 V165 Z" stroke="#4ADE80" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M187 177 L191 181 L200 172" stroke="#4ADE80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="193" y="234" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Warranty Registered</text>
+  <text x="193" y="256" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Serial &amp; coverage tracked</text>
+  <rect x="115" y="280" width="156" height="30" rx="15" fill="#16A34A"/>
+  <text x="193" y="299" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Active Protection</text>
+
+  <!-- Right Claims & Service History -->
+  <rect x="336" y="112" width="240" height="224" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="356" y="140" fill="#0F172A" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Claims &amp; Service History</text>
+
+  <rect x="356" y="158" width="200" height="50" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <circle cx="376" cy="183" r="7" fill="#16A34A"/>
+  <text x="394" y="180" fill="#0F172A" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Warranty Registration</text>
+  <text x="394" y="195" fill="#64748B" font-family="system-ui, sans-serif" font-size="10">Verified on MyOrbit</text>
+
+  <rect x="356" y="218" width="200" height="50" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <circle cx="376" cy="243" r="7" fill="#F59E0B"/>
+  <text x="394" y="240" fill="#0F172A" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Warranty Claims</text>
+  <text x="394" y="255" fill="#64748B" font-family="system-ui, sans-serif" font-size="10">Clear claim status</text>
+
+  <rect x="356" y="278" width="200" height="44" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <circle cx="376" cy="300" r="7" fill="#2563EB"/>
+  <text x="394" y="297" fill="#0F172A" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Service History</text>
+  <text x="394" y="311" fill="#64748B" font-family="system-ui, sans-serif" font-size="10">Complete after-sales log</text>
+</svg>

@@ -1,0 +1,517 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  LAB_BLISSMEETING_SPOTLIGHT,
+  LAB_EXPERIMENTS,
+  LAB_PILLARS,
+} from '../data/lab';
+---
+
+<BaseLayout
+  title="Blisstech Lab — R&D, Prototypes & BlissMeeting | Blisstech Solutions"
+  description="Explore Blisstech Lab: our R&D and product-incubation hub featuring BlissMeeting, AI-assisted UX tooling, fallback-first communication research, and interactive MVP readiness diagnostics."
+  breadcrumbs={[{ name: 'Blisstech Lab', path: '/lab' }]}
+>
+  <!-- Lab Hero -->
+  <section class="relative overflow-hidden bg-surface-dark py-16 text-white sm:py-20 lg:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-teal-500/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-teal-300">
+          <span class="h-2 w-2 rounded-full bg-brand-teal" aria-hidden="true"></span>
+          Blisstech Lab · R&amp;D Sandbox
+        </span>
+        <h1 class="mt-5 font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          Where Ideas Are Stress-Tested{' '}
+          <span class="bg-gradient-to-r from-brand-orange to-amber-400 bg-clip-text text-transparent">
+            Before They Scale.
+          </span>
+        </h1>
+        <p class="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
+          Blisstech Lab is our dedicated innovation studio. Here we turn recurring engineering
+          bottlenecks into working prototypes, internal AI workflows, and resilient platforms like{' '}
+          <strong class="font-semibold text-white">BlissMeeting</strong>.
+        </p>
+
+        <nav aria-label="Blisstech Lab sections" class="mt-8 flex flex-wrap gap-3">
+          <a
+            href="#blissmeeting-lab"
+            class="rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
+          >
+            BlissMeeting in the Lab
+          </a>
+          <a
+            href="#experiments"
+            class="rounded-full border border-slate-700 bg-white/5 px-5 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-white/10"
+          >
+            Active Experiments
+          </a>
+          <a
+            href="#readiness-tool"
+            class="rounded-full border border-teal-400/40 bg-teal-500/10 px-5 py-2.5 text-sm font-semibold text-teal-300 transition hover:bg-teal-500/20"
+          >
+            MVP Readiness Tool
+          </a>
+        </nav>
+      </div>
+
+      <!-- 3-Step Lab Loop -->
+      <div class="mt-12 grid gap-6 border-t border-slate-800 pt-10 md:grid-cols-3">
+        {
+          LAB_PILLARS.map((pillar) => (
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+              <span class="text-xs font-semibold uppercase tracking-widest text-brand-teal">
+                {pillar.step}
+              </span>
+              <h2 class="mt-2 font-heading text-lg font-bold text-white">{pillar.title}</h2>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">{pillar.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Born in the Lab: BlissMeeting -->
+  <section id={LAB_BLISSMEETING_SPOTLIGHT.id} class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="inline-flex items-center rounded-full bg-orange-50 px-3.5 py-1 text-xs font-semibold tracking-wide text-brand-orange ring-1 ring-orange-200">
+          Graduated From Blisstech Lab
+        </span>
+        <h2 class="mt-4 font-heading text-3xl font-bold tracking-tight text-ink-heading sm:text-4xl">
+          BlissMeeting: From Lab Prototype to Live Platform
+        </h2>
+        <p class="mt-3 text-base text-ink-body sm:text-lg">
+          Our flagship proof of how focused R&amp;D turns everyday connectivity frustration into a
+          dependable SaaS product.
+        </p>
+      </div>
+
+      <article class="mt-12 grid items-center gap-8 rounded-3xl border border-orange-200/80 bg-surface-slate p-6 shadow-xs sm:p-10 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-800">
+              {LAB_BLISSMEETING_SPOTLIGHT.status}
+            </span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-brand-teal">
+              {LAB_BLISSMEETING_SPOTLIGHT.tagline}
+            </span>
+          </div>
+
+          <h3 class="mt-4 font-heading text-3xl font-bold text-ink-heading">
+            {LAB_BLISSMEETING_SPOTLIGHT.name}
+          </h3>
+          <p class="mt-4 text-base leading-relaxed text-ink-body">
+            {LAB_BLISSMEETING_SPOTLIGHT.originStory}
+          </p>
+
+          <ul class="mt-5 space-y-2.5 text-sm text-ink-body">
+            {
+              LAB_BLISSMEETING_SPOTLIGHT.capabilities.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-orange" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a
+              href={LAB_BLISSMEETING_SPOTLIGHT.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:opacity-95"
+            >
+              Visit {LAB_BLISSMEETING_SPOTLIGHT.name} <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="/feeds/blissmeeting-smart-meetings-better-decisions"
+              class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-ink-heading transition hover:bg-slate-50"
+            >
+              Read Launch Story
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 rounded-2xl bg-white p-4 ring-1 ring-slate-200/70 lg:col-span-6">
+          {
+            LAB_BLISSMEETING_SPOTLIGHT.images.map((img) => (
+              <div class="flex h-56 items-center justify-center overflow-hidden rounded-xl bg-slate-50 p-3 sm:h-64">
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  loading="lazy"
+                  class="h-full w-full object-contain"
+                />
+              </div>
+            ))
+          }
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Active Experiments -->
+  <section id="experiments" class="bg-surface-slate py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <span class="text-xs font-semibold uppercase tracking-widest text-brand-teal">
+          In Active Incubation
+        </span>
+        <h2 class="mt-2 font-heading text-3xl font-bold tracking-tight text-ink-heading sm:text-4xl">
+          Current Lab Experiments
+        </h2>
+        <p class="mt-3 text-base text-ink-body">
+          Focused R&amp;D tracks across AI-assisted UX, fallback-resilient communications, and
+          production launch automation.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-8 lg:grid-cols-3">
+        {
+          LAB_EXPERIMENTS.map((exp) => {
+            const isTeal = exp.accent === 'teal';
+            return (
+              <article
+                id={exp.id}
+                class="flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition hover:border-brand-teal/40 hover:shadow-md"
+              >
+                <div class="flex h-56 w-full items-center justify-center overflow-hidden border-b border-slate-100 bg-slate-50 p-3">
+                  <Image
+                    src={exp.image}
+                    alt={exp.imageAlt}
+                    loading="lazy"
+                    class="max-h-full w-auto max-w-full rounded-xl object-contain"
+                  />
+                </div>
+
+                <div class="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-semibold uppercase tracking-wider text-ink-body">
+                        {exp.category}
+                      </span>
+                      <span
+                        class:list={[
+                          'inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold',
+                          isTeal ? 'bg-teal-50 text-brand-teal ring-1 ring-teal-200' : 'bg-orange-50 text-brand-orange ring-1 ring-orange-200',
+                        ]}
+                      >
+                        {exp.status}
+                      </span>
+                    </div>
+
+                    <h3 class="mt-3 font-heading text-xl font-bold text-ink-heading">
+                      {exp.title}
+                    </h3>
+                    <p class="mt-2.5 text-sm leading-relaxed text-ink-body">{exp.summary}</p>
+
+                    <div class="mt-4 rounded-xl bg-surface-slate p-3.5 text-xs leading-relaxed text-ink-body ring-1 ring-slate-200/60">
+                      <strong class="font-semibold text-ink-heading">Why it matters: </strong>
+                      {exp.problemSolved}
+                    </div>
+
+                    <ul class="mt-4 space-y-2 text-xs text-ink-body sm:text-sm">
+                      {exp.focusAreas.map((area) => (
+                        <li class="flex items-start gap-2">
+                          <span
+                            class:list={[
+                              'mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full',
+                              isTeal ? 'bg-brand-teal' : 'bg-brand-orange',
+                            ]}
+                            aria-hidden="true"
+                          />
+                          <span>{area}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div class="mt-6 border-t border-slate-100 pt-4">
+                    <a
+                      href="/contact"
+                      class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-orange transition hover:text-brand-red"
+                    >
+                      Request early access or pilot <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Lab Tool: MVP & Tech Readiness Explorer -->
+  <section id="readiness-tool" class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="inline-flex items-center rounded-full bg-teal-50 px-3.5 py-1 text-xs font-semibold tracking-wide text-brand-teal ring-1 ring-teal-200">
+          Interactive Lab Tool
+        </span>
+        <h2 class="mt-4 font-heading text-3xl font-bold tracking-tight text-ink-heading sm:text-4xl">
+          MVP &amp; Tech Readiness Explorer
+        </h2>
+        <p class="mt-3 text-base text-ink-body">
+          Select what you are building and the capabilities that matter most—our Lab diagnostic
+          recommends a lean starting blueprint.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-8 rounded-3xl border border-slate-200/90 bg-surface-slate p-6 shadow-xs sm:p-8 lg:grid-cols-12">
+        <!-- Controls -->
+        <div class="space-y-6 lg:col-span-6">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-ink-heading">
+              1. Primary Build Goal
+            </p>
+            <div class="mt-3 grid gap-2.5 sm:grid-cols-2" role="radiogroup" aria-label="Primary Build Goal">
+              <button
+                type="button"
+                data-goal="web"
+                aria-pressed="true"
+                class="lab-goal-btn rounded-xl border border-brand-orange bg-orange-50 px-4 py-3 text-left text-sm font-semibold text-ink-heading transition"
+              >
+                Web Platform / SaaS
+              </button>
+              <button
+                type="button"
+                data-goal="mobile"
+                aria-pressed="false"
+                class="lab-goal-btn rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm font-semibold text-ink-body transition hover:border-slate-300"
+              >
+                Mobile App (iOS &amp; Android)
+              </button>
+              <button
+                type="button"
+                data-goal="comms"
+                aria-pressed="false"
+                class="lab-goal-btn rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm font-semibold text-ink-body transition hover:border-slate-300"
+              >
+                Real-Time / Video Comms
+              </button>
+              <button
+                type="button"
+                data-goal="ecommerce"
+                aria-pressed="false"
+                class="lab-goal-btn rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm font-semibold text-ink-body transition hover:border-slate-300"
+              >
+                Ecommerce &amp; Conversion
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-ink-heading">
+              2. Priorities to Include
+            </p>
+            <div class="mt-3 space-y-2.5">
+              <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-ink-heading transition hover:border-slate-300">
+                <input type="checkbox" class="lab-priority-cb h-4 w-4 accent-brand-orange" value="ai-ux" checked />
+                <span>AI-Assisted UX Wireframing &amp; Audit</span>
+              </label>
+              <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-ink-heading transition hover:border-slate-300">
+                <input type="checkbox" class="lab-priority-cb h-4 w-4 accent-brand-orange" value="resilience" />
+                <span>Low-Bandwidth &amp; Fallback Resilience</span>
+              </label>
+              <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-ink-heading transition hover:border-slate-300">
+                <input type="checkbox" class="lab-priority-cb h-4 w-4 accent-brand-orange" value="infra" checked />
+                <span>Managed Hosting, SSL &amp; 24/7 Monitoring</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Output -->
+        <div class="flex flex-col justify-between rounded-2xl bg-surface-dark p-6 text-white lg:col-span-6">
+          <div>
+            <span class="inline-flex items-center rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 ring-1 ring-teal-400/30">
+              Recommended Lab Blueprint
+            </span>
+            <h3 id="lab-rec-title" class="mt-4 font-heading text-2xl font-bold text-white">
+              Lean SaaS Launch Stack
+            </h3>
+            <p id="lab-rec-summary" class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              Static-first frontend paired with scalable API services, validated UX wireframes, and
+              automated CI/CD + SSL monitoring.
+            </p>
+
+            <dl class="mt-6 grid grid-cols-2 gap-4 border-t border-slate-800 pt-5 text-xs">
+              <div>
+                <dt class="uppercase tracking-wider text-slate-400">Suggested Accelerator</dt>
+                <dd id="lab-rec-accelerator" class="mt-1 text-sm font-semibold text-teal-300">
+                  AI UX Copilot + Launch Blueprint
+                </dd>
+              </div>
+              <div>
+                <dt class="uppercase tracking-wider text-slate-400">Prototype Target</dt>
+                <dd id="lab-rec-timeline" class="mt-1 text-sm font-semibold text-orange-300">
+                  2–4 Weeks to First Release
+                </dd>
+              </div>
+            </dl>
+
+            <ul id="lab-rec-checklist" class="mt-5 space-y-2 text-xs text-slate-300 sm:text-sm">
+              <li class="flex items-start gap-2">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-teal" aria-hidden="true"></span>
+                <span>UX wireframe &amp; conversion flow validation before engineering sprint</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-teal" aria-hidden="true"></span>
+                <span>Automated SSL, custom domain, and 24/7 uptime health checks</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-7">
+            <a
+              href="/contact"
+              class="inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
+            >
+              Discuss This Blueprint With Our Team →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Co-Build CTA -->
+  <section class="border-t border-slate-200 bg-surface-slate py-14 sm:py-16">
+    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+      <h2 class="font-heading text-2xl font-bold text-ink-heading sm:text-3xl">
+        Want to Pilot a Lab Experiment or Co-Build an Idea?
+      </h2>
+      <p class="mt-3 text-base text-ink-body">
+        Whether you are a founder testing an MVP or a strategic partner exploring new digital
+        products, we love building lean and shipping fast.
+      </p>
+      <div class="mt-7 flex flex-wrap justify-center gap-4">
+        <a
+          href="/contact"
+          class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
+        >
+          Start a Conversation
+        </a>
+        <a
+          href="/investors"
+          class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-7 py-3.5 text-sm font-semibold text-ink-heading transition hover:bg-slate-50"
+        >
+          Strategic Partnerships
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const BLUEPRINTS = {
+      web: {
+        title: 'Lean SaaS Launch Stack',
+        summary:
+          'Fast, SEO-ready web frontend paired with clean backend APIs, validated user journeys, and automated production deployment.',
+        timeline: '2–4 Weeks to First Release',
+      },
+      mobile: {
+        title: 'Offline-Ready Mobile Architecture',
+        summary:
+          'Cross-platform Android & iOS experience engineered for responsive speed, low-bandwidth reliability, and clean API integration.',
+        timeline: '4–6 Weeks to Beta Build',
+      },
+      comms: {
+        title: 'Fallback-First Real-Time Comms Stack',
+        summary:
+          'Resilient session architecture inspired by BlissMeeting—supporting smooth device switching and network fallback.',
+        timeline: '3–5 Weeks to Pilot',
+      },
+      ecommerce: {
+        title: 'High-Conversion Storefront Stack',
+        summary:
+          'Optimized checkout flow, payment gateway integration, and Core Web Vitals tuning built for measurable sales lift.',
+        timeline: '2–3 Weeks to Go-Live',
+      },
+    };
+
+    const PRIORITY_COPY = {
+      'ai-ux': 'AI-assisted wireframe & conversion flow audit prior to build',
+      resilience: 'Network fallback & session-recovery safeguards for low-bandwidth users',
+      infra: 'Managed server setup, SSL encryption & 24/7 uptime monitoring',
+    };
+
+    let selectedGoal = 'web';
+
+    const goalButtons = Array.from(document.querySelectorAll('.lab-goal-btn'));
+    const priorityCheckboxes = Array.from(document.querySelectorAll('.lab-priority-cb'));
+    const titleEl = document.getElementById('lab-rec-title');
+    const summaryEl = document.getElementById('lab-rec-summary');
+    const acceleratorEl = document.getElementById('lab-rec-accelerator');
+    const timelineEl = document.getElementById('lab-rec-timeline');
+    const checklistEl = document.getElementById('lab-rec-checklist');
+
+    function renderRecommendation() {
+      const base = BLUEPRINTS[selectedGoal] || BLUEPRINTS.web;
+      const checked = priorityCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value);
+
+      if (titleEl) titleEl.textContent = base.title;
+      if (summaryEl) summaryEl.textContent = base.summary;
+      if (timelineEl) timelineEl.textContent = base.timeline;
+
+      if (acceleratorEl) {
+        const parts = [];
+        if (checked.includes('ai-ux')) parts.push('AI UX Copilot');
+        if (checked.includes('resilience') || selectedGoal === 'comms') parts.push('Fallback SDK');
+        if (checked.includes('infra')) parts.push('Launch Blueprint');
+        acceleratorEl.textContent = parts.length > 0 ? parts.join(' + ') : 'Core Engineering Sprint';
+      }
+
+      if (checklistEl) {
+        checklistEl.innerHTML = '';
+        const items =
+          checked.length > 0
+            ? checked.map((key) => PRIORITY_COPY[key]).filter(Boolean)
+            : ['Core architecture scoping & clean milestone roadmap'];
+
+        items.forEach((text) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-2';
+
+          const dot = document.createElement('span');
+          dot.className = 'mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-teal';
+          dot.setAttribute('aria-hidden', 'true');
+
+          const span = document.createElement('span');
+          span.textContent = text;
+
+          li.appendChild(dot);
+          li.appendChild(span);
+          checklistEl.appendChild(li);
+        });
+      }
+    }
+
+    goalButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedGoal = btn.getAttribute('data-goal') || 'web';
+        goalButtons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.className = active
+            ? 'lab-goal-btn rounded-xl border border-brand-orange bg-orange-50 px-4 py-3 text-left text-sm font-semibold text-ink-heading transition'
+            : 'lab-goal-btn rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm font-semibold text-ink-body transition hover:border-slate-300';
+        });
+        renderRecommendation();
+      });
+    });
+
+    priorityCheckboxes.forEach((cb) => {
+      cb.addEventListener('change', renderRecommendation);
+    });
+
+    renderRecommendation();
+  })();
+</script>

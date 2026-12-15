@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import { FLAGSHIP_PRODUCTS } from '../../data/core';
+
+const isSingleProduct = FLAGSHIP_PRODUCTS.length === 1;
 ---
 
 <section id="flagship-products" class="bg-white py-16 sm:py-20 lg:py-24">
@@ -10,26 +12,29 @@ import { FLAGSHIP_PRODUCTS } from '../../data/core';
         Homegrown SaaS
       </span>
       <h2 class="mt-4 font-heading text-3xl font-bold tracking-tight text-ink-heading sm:text-4xl">
-        Our Flagship Products
+        {isSingleProduct ? 'Our Flagship Product' : 'Our Flagship Products'}
       </h2>
       <p class="mt-3 text-base leading-relaxed text-ink-body sm:text-lg">
-        Products built in-house to solve everyday operational and communication challenges—both
-        online and offline.
+        Built in-house inside Blisstech Lab to solve real-world communication challenges across
+        web and mobile.
       </p>
     </div>
 
-    <div class="mt-12 grid gap-8 lg:grid-cols-2">
+    <div class:list={['mt-12 grid gap-8', !isSingleProduct && 'lg:grid-cols-2']}>
       {
         FLAGSHIP_PRODUCTS.map((product) => {
           const isTeal = product.accentColor === 'teal';
           return (
             <article
               class:list={[
-                'flex flex-col justify-between overflow-hidden rounded-2xl border bg-surface-slate p-6 shadow-xs transition hover:shadow-md sm:p-8',
+                'overflow-hidden rounded-2xl border bg-surface-slate p-6 shadow-xs transition hover:shadow-md sm:p-8',
+                isSingleProduct
+                  ? 'grid items-center gap-8 lg:grid-cols-12'
+                  : 'flex flex-col justify-between',
                 isTeal ? 'border-teal-200/80' : 'border-orange-200/80',
               ]}
             >
-              <div>
+              <div class:list={[isSingleProduct && 'lg:col-span-6']}>
                 <div class="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <span
@@ -82,7 +87,12 @@ import { FLAGSHIP_PRODUCTS } from '../../data/core';
                 </ul>
               </div>
 
-              <div class="mt-8 grid grid-cols-2 gap-4 rounded-xl bg-white p-4 ring-1 ring-slate-200/70">
+              <div
+                class:list={[
+                  'grid grid-cols-2 gap-4 rounded-xl bg-white p-4 ring-1 ring-slate-200/70',
+                  isSingleProduct ? 'lg:col-span-6' : 'mt-8',
+                ]}
+              >
                 {product.images.map((img) => (
                   <div class="flex h-52 items-center justify-center overflow-hidden rounded-lg bg-slate-50 p-3 sm:h-60">
                     <Image
@@ -100,12 +110,18 @@ import { FLAGSHIP_PRODUCTS } from '../../data/core';
       }
     </div>
 
-    <div class="mt-10 text-center">
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-6 text-center">
       <a
         href="/about#products"
         class="inline-flex items-center gap-2 text-sm font-semibold text-brand-orange transition hover:text-brand-red"
       >
-        Read more about our vision &amp; products <span aria-hidden="true">→</span>
+        Read more about our vision &amp; BlissMeeting <span aria-hidden="true">→</span>
+      </a>
+      <a
+        href="/lab"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-brand-teal transition hover:opacity-80"
+      >
+        See how it started in Blisstech Lab <span aria-hidden="true">→</span>
       </a>
     </div>
   </div>

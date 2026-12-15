@@ -1,0 +1,98 @@
+---
+import {
+  ORBIT_ACCENT_STYLES,
+  ORBIT_BENEFITS,
+  ORBIT_INTEGRATIONS,
+} from '../../data/orbit';
+
+const leftIntegrations = ORBIT_INTEGRATIONS.filter((item) => item.position === 'left');
+const rightIntegrations = ORBIT_INTEGRATIONS.filter((item) => item.position === 'right');
+---
+
+<section id="integrations" aria-labelledby="orbit-integrations-heading" class="bg-surface-slate py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="inline-flex items-center rounded-full bg-teal-50 px-3.5 py-1 text-xs font-semibold tracking-wide text-brand-teal ring-1 ring-teal-200">
+        Integration Ecosystem
+      </span>
+      <h2
+        id="orbit-integrations-heading"
+        class="mt-4 font-heading text-3xl font-bold tracking-tight text-ink-heading sm:text-4xl"
+      >
+        Connect with the systems you already use.
+      </h2>
+      <p class="mt-3 text-base leading-relaxed text-ink-body sm:text-lg">
+        ORBIT can work alongside existing software through secure, agreed integrations.
+      </p>
+    </div>
+
+    <!-- Hub-and-Spoke Architecture -->
+    <div class="mt-12 grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
+      <!-- Left Systems -->
+      <div class="grid gap-4 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1 lg:gap-6">
+        {
+          leftIntegrations.map((item) => {
+            const styles = ORBIT_ACCENT_STYLES[item.accent];
+            return (
+              <div class="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+                <span class:list={['absolute inset-y-0 left-0 w-1.5', styles.bar]} aria-hidden="true" />
+                <h3 class="pl-2 font-heading text-lg font-bold text-ink-heading">{item.name}</h3>
+              </div>
+            );
+          })
+        }
+      </div>
+
+      <!-- Center ORBIT Core -->
+      <div class="flex flex-col items-center justify-center lg:col-span-4">
+        <div class="flex w-full max-w-xs flex-col items-center justify-center rounded-3xl bg-[#0F233F] px-8 py-10 text-center text-white shadow-xl ring-1 ring-slate-800">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-teal-500/20 text-brand-teal ring-1 ring-teal-400/30">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+            </svg>
+          </span>
+          <p class="mt-3 font-heading text-2xl font-bold tracking-wide text-white">ORBIT</p>
+          <p class="mt-1 text-xs font-medium text-slate-300">Secure, agreed data connections</p>
+        </div>
+      </div>
+
+      <!-- Right Systems -->
+      <div class="grid gap-4 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1 lg:gap-6">
+        {
+          rightIntegrations.map((item) => {
+            const styles = ORBIT_ACCENT_STYLES[item.accent];
+            return (
+              <div class="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+                <span class:list={['absolute inset-y-0 left-0 w-1.5', styles.bar]} aria-hidden="true" />
+                <h3 class="pl-2 font-heading text-lg font-bold text-ink-heading">{item.name}</h3>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <!-- 4 Business Benefits -->
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        ORBIT_BENEFITS.map((benefit) => {
+          const styles = ORBIT_ACCENT_STYLES[benefit.accent];
+          return (
+            <div
+              class:list={[
+                'flex items-center justify-center rounded-xl px-5 py-4 text-center font-heading text-sm font-bold text-white shadow-xs sm:text-base',
+                styles.bar,
+              ]}
+            >
+              {benefit.label}
+            </div>
+          );
+        })
+      }
+    </div>
+
+    <p class="mt-8 text-center font-heading text-sm font-semibold text-ink-heading sm:text-base">
+      Start with one workflow. Agree the data. Connect securely. Expand when ready.
+    </p>
+  </div>
+</section>

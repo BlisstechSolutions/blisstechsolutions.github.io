@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import orbitHeroImg from '../../assets/images/orbit/orbit-hero.svg';
+import { ORBIT_OVERVIEW } from '../../data/orbit';
+---
+
+<section class="relative overflow-hidden bg-surface-dark py-16 text-white sm:py-20 lg:py-24">
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(10,172,157,0.14),transparent_48%),radial-gradient(circle_at_bottom_left,rgba(37,99,235,0.12),transparent_45%)]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid items-center gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <span class="inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-teal-500/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-teal-300">
+          <span class="h-2 w-2 rounded-full bg-brand-teal" aria-hidden="true"></span>
+          Blisstech Solutions · {ORBIT_OVERVIEW.name}
+        </span>
+
+        <h1 class="mt-5 font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
+          ORBIT —{' '}
+          <span class="bg-gradient-to-r from-teal-300 via-sky-300 to-brand-teal bg-clip-text text-transparent">
+            Connected Business Ecosystem
+          </span>
+        </h1>
+
+        <p class="mt-4 font-heading text-xl font-semibold text-slate-100 sm:text-2xl">
+          {ORBIT_OVERVIEW.tagline}
+        </p>
+
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          {ORBIT_OVERVIEW.subtitle}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="/contact?interest=orbit"
+            class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand-orange to-brand-red px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-orange-950/30 transition hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark"
+          >
+            Request an ORBIT Demo
+          </a>
+          <a
+            href="#solutions"
+            class="inline-flex items-center justify-center rounded-full border border-slate-600 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white transition hover:border-slate-400 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            Explore Four Solutions
+          </a>
+        </div>
+
+        <nav aria-label="ORBIT sections" class="mt-10 flex flex-wrap gap-2.5 border-t border-slate-800/90 pt-6">
+          <a
+            href="#solutions"
+            class="rounded-full border border-slate-700 bg-slate-900/70 px-4 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-teal-400/60 hover:text-white"
+          >
+            Solutions
+          </a>
+          <a
+            href="#journey"
+            class="rounded-full border border-slate-700 bg-slate-900/70 px-4 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-teal-400/60 hover:text-white"
+          >
+            Connected Flow
+          </a>
+          <a
+            href="#applications"
+            class="rounded-full border border-slate-700 bg-slate-900/70 px-4 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-teal-400/60 hover:text-white"
+          >
+            Role Applications
+          </a>
+          <a
+            href="#integrations"
+            class="rounded-full border border-slate-700 bg-slate-900/70 px-4 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-teal-400/60 hover:text-white"
+          >
+            Integrations
+          </a>
+        </nav>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 p-3 shadow-2xl sm:p-4">
+          <Image
+            src={orbitHeroImg}
+            alt="ORBIT Connected Business Ecosystem diagram linking ORBIT Go, ORBIT Move, ORBIT Trade, and ORBIT Care"
+            width={640}
+            height={480}
+            loading="eager"
+            fetchpriority="high"
+            class="h-auto w-full rounded-2xl object-contain"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
